@@ -11,6 +11,7 @@ struct ContentView: View {
             NavigationStack {
                 TodayView(
                     isGloballyEnabled: settingsStore.settings.isGloballyEnabled,
+                    settings: settingsStore.settings,
                     healthSession: healthSession
                 )
             }

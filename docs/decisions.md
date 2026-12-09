@@ -4,7 +4,7 @@
 - Status: 临时默认（规格建议值） | 已裁定 | 废弃
 - Change a row → bump "Updated"; do not delete history (add a dated note under the row).
 
-Updated: 2026-12-09 (Q1/Q7 settled; T5–T8 ActionPlanner path/cooldown/quiet)
+Updated: 2026-12-09 (Q1/Q7 settled; T5–T9 Today honest empty/partial copy)
 
 ## Open / provisional (from vault §13)
 
@@ -54,4 +54,8 @@ Updated: 2026-12-09 (Q1/Q7 settled; T5–T8 ActionPlanner path/cooldown/quiet)
 ### 2026-12-09 — ActionPlanner path / cooldown / quiet (T8 / US-04)
 - Status: 临时默认（规格建议值）仍适用
 - Value: Notification payload stamps `executionPath` from Settings; tap routes Confirm vs foreground Shortcuts. Cooldown by `ruleId` + `cooldownHours`; quiet window skips when `quietHoursRespect`. Skip reasons visible in Settings debug.
+
+### 2026-12-09 — Today summary / empty states (T9 / US-02)
+- Status: 临时默认（规格建议值）仍适用
+- Value: Today shows sleep/RHR/HRV with honest「无数据」notes; rule-basis hints use Settings thresholds; no credit-card/openGym P0 copy; simulator fixture preview labeled non-HealthKit.
 

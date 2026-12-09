@@ -42,7 +42,7 @@ xcodebuild -scheme ActionAssistant -destination 'platform=iOS Simulator,name=iPh
 | `AGENTS.md` | AI entry: read order, hard limits, Trellis pointer |
 | `.trellis/` | Trellis workflow / specs / tasks |
 
-主规格章节与任务卡附录在 Obsidian vault（路径见 `docs/product-spec-pointer.md`）。下一张任务卡：**T9 · 「今日」摘要与空态**。
+主规格章节与任务卡附录在 Obsidian vault（路径见 `docs/product-spec-pointer.md`）。下一张任务卡：**T10 · P0 真机/fixture 总验收**。
 
 ## Layout
 

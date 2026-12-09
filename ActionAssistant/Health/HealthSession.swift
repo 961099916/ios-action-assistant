@@ -74,7 +74,12 @@ final class HealthSession {
             if built.hasAnyPrimaryMetric {
                 state = .ready(built)
             } else {
-                state = .empty(reason: "已请求授权，但未读到昨夜睡眠或静息心率。模拟器通常无数据，请用真机验证。")
+                state = .empty(
+                    reason: TodaySummaryCopy.emptyAuthorizedReason(
+                        hasSleep: built.sleepMinutesLastNight != nil,
+                        hasRHR: built.restingHeartRate != nil
+                    )
+                )
             }
         } catch let error as HealthKitClientError {
             context = nil
