@@ -20,7 +20,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: ios-sidestore-ipa-${{ github.ref }}
+  # Keep PR checks and workflow_dispatch/main publishes from canceling each other.
+  group: ios-sidestore-ipa-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
