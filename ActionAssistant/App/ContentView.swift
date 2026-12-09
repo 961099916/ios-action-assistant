@@ -17,7 +17,7 @@ struct ContentView: View {
             }
 
             NavigationStack {
-                RulesPlaceholderView()
+                RulesView(settingsStore: settingsStore)
             }
             .tabItem {
                 Label("规则", systemImage: "list.bullet.rectangle")

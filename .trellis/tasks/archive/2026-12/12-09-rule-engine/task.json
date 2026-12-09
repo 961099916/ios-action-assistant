@@ -1,0 +1,33 @@
+{
+  "id": "rule-engine",
+  "name": "rule-engine",
+  "title": "T4 RuleEngine + builtin JSON",
+  "description": "Local ConditionAST RuleEngine with sleep.short_night and recovery.high_rhr, Rules UI toggles, unit tests",
+  "status": "completed",
+  "dev_type": "feature",
+  "scope": null,
+  "package": null,
+  "priority": "P0",
+  "creator": "zhangjiahao",
+  "assignee": "zhangjiahao",
+  "createdAt": "2026-12-09",
+  "completedAt": "2026-12-09",
+  "branch": "961099916/t0-bootstrap",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": "https://github.com/961099916/ios-action-assistant/pull/1",
+  "subtasks": [],
+  "children": [],
+  "parent": null,
+  "relatedFiles": [
+    "ActionAssistant/Rules/",
+    "ActionAssistant/Resources/builtin-rules.json",
+    "ActionAssistant/Settings/",
+    "ActionAssistantTests/RuleEngineTests.swift"
+  ],
+  "notes": "",
+  "meta": {
+    "card": "T4"
+  }
+}

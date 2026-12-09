@@ -76,10 +76,29 @@ struct SettingsView: View {
                 ) {
                     Text("目标睡眠 \(formattedDuration(store.settings.targetSleepMinutes))")
                 }
+                Stepper(
+                    value: binding(\.shortSleepThresholdMinutes),
+                    in: 3 * 60 ... 10 * 60,
+                    step: 15
+                ) {
+                    Text("偏短阈值 \(formattedDuration(store.settings.shortSleepThresholdMinutes))")
+                }
+                Stepper(
+                    value: Binding(
+                        get: { Int(store.settings.rhrAlertThresholdBPM.rounded()) },
+                        set: { newValue in
+                            store.update { $0.rhrAlertThresholdBPM = Double(newValue) }
+                        }
+                    ),
+                    in: 45 ... 90,
+                    step: 1
+                ) {
+                    Text("静息心率提醒阈值 \(Int(store.settings.rhrAlertThresholdBPM.rounded())) bpm")
+                }
             } header: {
-                Text("阈值占位")
+                Text("规则阈值")
             } footer: {
-                Text("阈值默认来自规格 §7.4 / Q4，设置可改；规则引擎在 T4 接入。")
+                Text("Q4 临时默认（规格建议值），可配置；通知调度仍属 T5。")
             }
 
             if let message = store.lastErrorMessage {

@@ -18,6 +18,9 @@ targets:
       - path: ActionAssistant
         excludes:
           - "**/.gitkeep"
+          - "Resources"
+      - path: ActionAssistant/Resources
+        buildPhase: resources
     settings:
       PRODUCT_BUNDLE_IDENTIFIER: com.jiuxialb.AiAssistant
       PRODUCT_NAME: ActionAssistant

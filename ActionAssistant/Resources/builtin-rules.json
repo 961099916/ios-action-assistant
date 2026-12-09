@@ -1,0 +1,58 @@
+[
+  {
+    "id": "sleep.short_night",
+    "title": "睡眠偏短",
+    "bodyTemplate": "昨晚约 {{sleepMinutesLastNight}} 分钟睡眠，低于你的阈值。",
+    "enabled": true,
+    "priority": 100,
+    "trigger": { "type": "schedule", "hour": 7, "minute": 30 },
+    "cooldownHours": 20,
+    "quietHoursRespect": true,
+    "when": {
+      "op": "and",
+      "args": [
+        { "op": "notNull", "left": "sleepMinutesLastNight" },
+        {
+          "op": "lt",
+          "left": "sleepMinutesLastNight",
+          "right": { "settings": "shortSleepThresholdMinutes" }
+        }
+      ]
+    },
+    "actions": [
+      {
+        "kind": "confirmInApp",
+        "confirmTitle": "昨晚睡得偏短",
+        "confirmDetail": "建议今晚提前风控：减少晚间高强度，或执行恢复向快捷指令。"
+      }
+    ]
+  },
+  {
+    "id": "recovery.high_rhr",
+    "title": "静息心率偏高",
+    "bodyTemplate": "当前静息心率约 {{restingHeartRate}} bpm，高于你的提醒阈值。",
+    "enabled": true,
+    "priority": 80,
+    "trigger": { "type": "schedule", "hour": 7, "minute": 30 },
+    "cooldownHours": 20,
+    "quietHoursRespect": true,
+    "when": {
+      "op": "and",
+      "args": [
+        { "op": "notNull", "left": "restingHeartRate" },
+        {
+          "op": "gt",
+          "left": "restingHeartRate",
+          "right": { "settings": "rhrAlertThresholdBPM" }
+        }
+      ]
+    },
+    "actions": [
+      {
+        "kind": "confirmInApp",
+        "confirmTitle": "静息心率偏高",
+        "confirmDetail": "可关注恢复：降低训练强度、补水与睡眠。"
+      }
+    ]
+  }
+]
