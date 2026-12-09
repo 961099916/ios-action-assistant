@@ -1,0 +1,130 @@
+import SwiftUI
+
+struct SettingsView: View {
+    @Bindable var store: AppSettingsStore
+
+    var body: some View {
+        Form {
+            Section {
+                Toggle("启用规则与提醒", isOn: binding(\.isGloballyEnabled))
+            } footer: {
+                Text("关闭后将暂停规则评估与提醒（后续任务接入）。")
+            }
+
+            Section {
+                Picker("默认路径", selection: binding(\.semiAutoPath)) {
+                    ForEach(SemiAutoPath.allCases) { path in
+                        Text(path.displayName).tag(path)
+                    }
+                }
+
+                TextField("默认快捷指令名", text: binding(\.defaultShortcutName))
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+            } header: {
+                Text("半自动路径")
+            }
+
+            Section {
+                Toggle("启用静音时段", isOn: quietHoursBinding(\.enabled))
+
+                DatePicker(
+                    "开始",
+                    selection: quietHoursTimeBinding(\.startMinutes),
+                    displayedComponents: .hourAndMinute
+                )
+                .disabled(!store.settings.quietHours.enabled)
+
+                DatePicker(
+                    "结束",
+                    selection: quietHoursTimeBinding(\.endMinutes),
+                    displayedComponents: .hourAndMinute
+                )
+                .disabled(!store.settings.quietHours.enabled)
+            } header: {
+                Text("静音时段")
+            } footer: {
+                Text("静音窗内尊重 quietHoursRespect（T8 落地）。当前仅为可持久化占位。")
+            }
+
+            Section {
+                Stepper(
+                    value: binding(\.targetSleepMinutes),
+                    in: 4 * 60 ... 12 * 60,
+                    step: 15
+                ) {
+                    Text("目标睡眠 \(formattedDuration(store.settings.targetSleepMinutes))")
+                }
+            } header: {
+                Text("阈值占位")
+            } footer: {
+                Text("阈值默认来自规格 §7.4 / Q4，设置可改；规则引擎在 T4 接入。")
+            }
+
+            if let message = store.lastErrorMessage {
+                Section {
+                    Text(message)
+                        .foregroundStyle(.red)
+                        .font(.footnote)
+                }
+            }
+        }
+        .navigationTitle("设置")
+    }
+
+    private func binding<V>(_ keyPath: WritableKeyPath<AppSettings, V>) -> Binding<V> {
+        Binding(
+            get: { store.settings[keyPath: keyPath] },
+            set: { newValue in
+                store.update { $0[keyPath: keyPath] = newValue }
+            }
+        )
+    }
+
+    private func quietHoursBinding<V>(_ keyPath: WritableKeyPath<QuietHours, V>) -> Binding<V> {
+        Binding(
+            get: { store.settings.quietHours[keyPath: keyPath] },
+            set: { newValue in
+                store.update { $0.quietHours[keyPath: keyPath] = newValue }
+            }
+        )
+    }
+
+    private func quietHoursTimeBinding(_ keyPath: WritableKeyPath<QuietHours, Int>) -> Binding<Date> {
+        Binding(
+            get: {
+                minutesToDate(store.settings.quietHours[keyPath: keyPath])
+            },
+            set: { date in
+                store.update { $0.quietHours[keyPath: keyPath] = dateToMinutes(date) }
+            }
+        )
+    }
+
+    private func minutesToDate(_ minutes: Int) -> Date {
+        Calendar.current.date(
+            bySettingHour: minutes / 60,
+            minute: minutes % 60,
+            second: 0,
+            of: Date()
+        ) ?? Date()
+    }
+
+    private func dateToMinutes(_ date: Date) -> Int {
+        let comps = Calendar.current.dateComponents([.hour, .minute], from: date)
+        return (comps.hour ?? 0) * 60 + (comps.minute ?? 0)
+    }
+
+    private func formattedDuration(_ minutes: Int) -> String {
+        let hours = minutes / 60
+        let mins = minutes % 60
+        if mins == 0 { return "\(hours) 小时" }
+        return "\(hours) 小时 \(mins) 分"
+    }
+}
+
+#Preview {
+    NavigationStack {
+        SettingsView(store: AppSettingsStore())
+    }
+}
