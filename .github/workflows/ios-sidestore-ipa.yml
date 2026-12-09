@@ -19,17 +19,11 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  # Isolate by event + ref so PR checks and Release publishes do not cancel each other.
-  # cancel-in-progress false: avoids GitHub immediately canceling a just-queued PR job
-  # when a sibling attempt/rerun races the same group.
-  group: ios-sidestore-ipa-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: false
 
 jobs:
   unsigned-ipa:
     name: build unsigned IPA
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
