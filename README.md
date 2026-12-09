@@ -38,11 +38,14 @@ xcodebuild -scheme ActionAssistant -destination 'platform=iOS Simulator,name=iPh
 | File | Purpose |
 | :--- | :--- |
 | `docs/decisions.md` | Q1–Q13；Q1/Q7 已裁定，其余多为临时默认 |
+| `docs/mvp-acceptance.md` | P0 §11.1 验收勾选与证据（T10） |
 | `docs/product-spec-pointer.md` | Absolute vault paths to SSOT wiki files |
 | `AGENTS.md` | AI entry: read order, hard limits, Trellis pointer |
 | `.trellis/` | Trellis workflow / specs / tasks |
 
-主规格章节与任务卡附录在 Obsidian vault（路径见 `docs/product-spec-pointer.md`）。下一张任务卡：**T10 · P0 真机/fixture 总验收**。
+主规格章节与任务卡附录在 Obsidian vault（路径见 `docs/product-spec-pointer.md`）。P0 验收见 `docs/mvp-acceptance.md`。下一张任务卡：**T11 · OpenGymClient（P1，不阻塞 P0）**。
+
+冷启动会从 JSON 恢复设置与规则开关；**不**声称杀掉 App 后后台仍 100% 触发通知。
 
 ## Layout
 

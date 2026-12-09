@@ -4,7 +4,7 @@
 - Status: 临时默认（规格建议值） | 已裁定 | 废弃
 - Change a row → bump "Updated"; do not delete history (add a dated note under the row).
 
-Updated: 2026-12-09 (Q1/Q7 settled; T5–T9 Today honest empty/partial copy)
+Updated: 2026-12-09 (Q1/Q7 settled; T5–T10 MVP §11.1 acceptance recorded)
 
 ## Open / provisional (from vault §13)
 
@@ -58,4 +58,8 @@ Updated: 2026-12-09 (Q1/Q7 settled; T5–T9 Today honest empty/partial copy)
 ### 2026-12-09 — Today summary / empty states (T9 / US-02)
 - Status: 临时默认（规格建议值）仍适用
 - Value: Today shows sleep/RHR/HRV with honest「无数据」notes; rule-basis hints use Settings thresholds; no credit-card/openGym P0 copy; simulator fixture preview labeled non-HealthKit.
+
+### 2026-12-09 — P0 MVP acceptance record (T10 / §11.1)
+- Status: 工程侧通过；真机点击项待主人确认
+- Value: See `docs/mvp-acceptance.md`. T11 OpenGym is P1 and does not block T10.
 

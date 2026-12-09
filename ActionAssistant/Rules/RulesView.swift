@@ -30,7 +30,7 @@ struct RulesView: View {
                     }
                 }
             } footer: {
-                Text("规则仅本地 Bundle JSON，无远程下发。命中后的通知在 T5；阈值见设置（Q4 临时默认）。")
+                Text("规则仅本地 Bundle JSON，无远程下发。开关会写入设置并在冷启动后保留；阈值见「设置」。")
             }
 
             if rules.isEmpty {
