@@ -27,6 +27,14 @@ open ActionAssistant.xcodeproj
 - Signing: Automatic; set your Development Team in Xcode before device install（Q7：开发期真机调试即可）
 - 真机注意：HealthKit 数据与通知行为以真机为准；Personal Team 约 7 天重签可接受
 
+## SideStore IPA (CI, unsigned)
+
+GitHub Actions workflow **iOS SideStore IPA** (`.github/workflows/ios-sidestore-ipa.yml`) builds an **unsigned** device IPA on push/PR to `main` and `workflow_dispatch`. No paid Apple Developer account and no signing secrets in the repo — SideStore re-signs on the phone with a free Apple ID.
+
+- Artifact: `jiuxia-sidestore-ipa` → `Jiuxia-unsigned.ipa`
+- Install + ~7-day refresh / Shortcuts auto-renewal: **[`docs/sidestore.md`](docs/sidestore.md)**
+- Local: `scripts/ios/package-unsigned-ipa.sh`
+
 Simulator build / tests:
 
 ```bash
@@ -39,6 +47,7 @@ xcodebuild -scheme ActionAssistant -destination 'platform=iOS Simulator,name=iPh
 | :--- | :--- |
 | `docs/decisions.md` | Q1–Q13；Q1/Q7 已裁定，其余多为临时默认 |
 | `docs/mvp-acceptance.md` | P0 §11.1 验收勾选与证据（T10） |
+| `docs/sidestore.md` | CI 未签名 IPA → SideStore 安装与约 7 天续签 |
 | `docs/product-spec-pointer.md` | Absolute vault paths to SSOT wiki files |
 | `AGENTS.md` | AI entry: read order, hard limits, Trellis pointer |
 | `.trellis/` | Trellis workflow / specs / tasks |

@@ -1,0 +1,65 @@
+# Unsigned iOS IPA for SideStore / AltStore re-signing.
+# Does NOT use an Apple ID or Personal Team on the runner — signing is disabled
+# (CODE_SIGNING_ALLOWED=NO). SideStore re-signs on the device with your free
+# Apple ID. No paid Apple Developer Program membership and no repo signing
+# secrets are required. See docs/sidestore.md.
+name: iOS SideStore IPA
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-sidestore-ipa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unsigned-ipa:
+    name: build unsigned IPA
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select newest Xcode
+        run: |
+          XC="$(ls -d /Applications/Xcode_*.app 2>/dev/null | sort -V | tail -1)"
+          if [ -z "$XC" ]; then XC="/Applications/Xcode.app"; fi
+          echo "Using $XC"
+          sudo xcode-select -s "$XC/Contents/Developer"
+          xcodebuild -version
+
+      - name: Build unsigned SideStore IPA
+        run: |
+          chmod +x scripts/ios/package-unsigned-ipa.sh
+          scripts/ios/package-unsigned-ipa.sh
+        env:
+          # Explicit: never inject a team or identity into xcodebuild.
+          DEVELOPMENT_TEAM: ''
+          CODE_SIGN_IDENTITY: ''
+
+      - name: Summarize
+        run: |
+          {
+            echo "### Unsigned SideStore IPA (九夏)"
+            echo
+            echo "- Artifact: \`jiuxia-sidestore-ipa\` → \`Jiuxia-unsigned.ipa\`"
+            echo "- Bundle ID: \`com.jiuxialb.AiAssistant\`"
+            echo "- Display name: 九夏"
+            echo "- Signing: none on CI (\`CODE_SIGNING_ALLOWED=NO\`); SideStore re-signs with your free Apple ID"
+            echo "- Install + ~7-day refresh: see \`docs/sidestore.md\`"
+            ls -la dist/ios/Jiuxia-unsigned.ipa
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jiuxia-sidestore-ipa
+          path: dist/ios/Jiuxia-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14

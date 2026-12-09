@@ -4,7 +4,7 @@
 - Status: 临时默认（规格建议值） | 已裁定 | 废弃
 - Change a row → bump "Updated"; do not delete history (add a dated note under the row).
 
-Updated: 2026-12-09 (Q1/Q7 settled; T5–T10 MVP §11.1 acceptance recorded)
+Updated: 2026-12-09 (Q1/Q7 settled; T5–T10 MVP §11.1 acceptance recorded; SideStore CI IPA documented)
 
 ## Open / provisional (from vault §13)
 
@@ -37,6 +37,11 @@ Updated: 2026-12-09 (Q1/Q7 settled; T5–T10 MVP §11.1 acceptance recorded)
 - Value: 开发期真机调试即可；不定付费 Apple Developer / TestFlight 作为长期路径
 - Prior provisional: 开发期真机；长期建议付费开发者账号
 - Notes: Owner sets Development Team in Xcode; Personal Team ≈7-day resign is acceptable for now. No TestFlight/CI distribution scaffolding in P0.
+
+### 2026-12-09 — SideStore unsigned IPA CI (post-P0 convenience)
+- Status: 工程约定（不改变 Q7：不定付费账号为长期路径）
+- Value: GitHub Actions builds an unsigned `Jiuxia-unsigned.ipa` (`CODE_SIGNING_ALLOWED=NO`); artifact `jiuxia-sidestore-ipa`; no paid Apple membership and no signing secrets in CI. SideStore/AltStore re-signs with free Apple ID; ~7-day refresh documented in `docs/sidestore.md`.
+- Notes: Optional paid Program remains out of scope; free-path limits (3 apps, 7-day expiry, entitlement quirks) are documented, not worked around with invented secrets.
 
 ### 2026-12-09 — Notification deep link scheme (T5)
 - Status: 已裁定（工程约定）
