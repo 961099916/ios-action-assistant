@@ -39,6 +39,7 @@ targets:
       INFOPLIST_KEY_NSHealthUpdateUsageDescription: 九夏默认不向健康写入数据；仅在你日后明确开启相关功能时才会写回。
       INFOPLIST_KEY_UIBackgroundModes: "fetch processing"
     info:
+      path: ActionAssistant/Info.plist
       properties:
         CFBundleURLTypes:
           - CFBundleTypeRole: Editor

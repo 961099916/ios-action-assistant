@@ -37,18 +37,29 @@ struct ContentView: View {
                 Label("设置", systemImage: "gearshape")
             }
         }
+        .sheet(isPresented: Binding(
+            get: { navigationStore.isConfirmPresented },
+            set: { presented in
+                navigationStore.isConfirmPresented = presented
+                if !presented {
+                    navigationStore.pendingHitId = nil
+                }
+            }
+        )) {
+            if let id = navigationStore.pendingHitId {
+                ConfirmView(hitID: id, hitStore: hitStore) { resolution in
+                    navigationStore.lastOpenedHit = hitStore.hit(id: id)
+                    navigationStore.bannerMessage = "命中已更新为：\(resolution.displayName)"
+                }
+            }
+        }
         .safeAreaInset(edge: .top) {
             if let message = navigationStore.bannerMessage {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("深链 / 通知")
+                    Text("确认结果")
                         .font(.caption.weight(.semibold))
                     Text(message)
                         .font(.footnote)
-                    if let hit = navigationStore.lastOpenedHit {
-                        Text("ruleId: \(hit.ruleId)")
-                            .font(.caption2.monospaced())
-                            .foregroundStyle(.secondary)
-                    }
                     Button("关闭") {
                         navigationStore.clearBanner()
                     }

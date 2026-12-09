@@ -60,6 +60,14 @@ struct SettingsView: View {
                 Button("发送测试通知（约 1 秒后）") {
                     Task { await fireTestNotification() }
                 }
+                Button("打开最近命中确认页") {
+                    guard let latest = hitStore.hits.first else {
+                        notificationMessage = "尚无命中记录，请先发送测试通知。"
+                        return
+                    }
+                    navigationStore.openHit(id: latest.id, store: hitStore)
+                }
+                .disabled(hitStore.hits.isEmpty)
                 if let notificationMessage {
                     Text(notificationMessage)
                         .font(.footnote)
@@ -68,7 +76,7 @@ struct SettingsView: View {
             } header: {
                 Text("通知")
             } footer: {
-                Text("Q11 临时默认：alert+sound，无 badge/critical。点通知走深链；通知动作内不跑 Shortcuts。确认页完整流程见 T6。")
+                Text("Q11 临时默认：alert+sound，无 badge/critical。点通知或深链打开 ConfirmView；通知扩展内不跑 Shortcuts。")
             }
 
             Section {
@@ -177,10 +185,10 @@ struct SettingsView: View {
             let hit = RuleHit(
                 ruleId: "debug.test_notification",
                 title: "九夏测试通知",
-                reasonSummary: "这是一条测试通知。点击应打开 App 并解析 ruleHitId。深链：\(DeepLink.scheme)://hit/{id}",
+                reasonSummary: "这是一条测试通知。点击应打开确认页。深链：\(DeepLink.scheme)://hit/{id}",
                 contextSnapshot: .empty,
                 suggestedActions: [
-                    ActionSpec(kind: "confirmInApp", confirmTitle: "测试确认", confirmDetail: "T6 将完善确认页"),
+                    ActionSpec(kind: "confirmInApp", confirmTitle: "测试确认", confirmDetail: "可执行建议 / 稍后 / 忽略"),
                 ]
             )
             hitStore.upsert(hit)

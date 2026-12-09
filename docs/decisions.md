@@ -4,7 +4,7 @@
 - Status: 临时默认（规格建议值） | 已裁定 | 废弃
 - Change a row → bump "Updated"; do not delete history (add a dated note under the row).
 
-Updated: 2026-12-09 (Q1/Q7 settled; T5 deep link scheme recorded)
+Updated: 2026-12-09 (Q1/Q7 settled; T5 deep link; T6 ConfirmView uses Q9 whitelist)
 
 ## Open / provisional (from vault §13)
 
@@ -41,5 +41,9 @@ Updated: 2026-12-09 (Q1/Q7 settled; T5 deep link scheme recorded)
 ### 2026-12-09 — Notification deep link scheme (T5)
 - Status: 已裁定（工程约定）
 - Value: `actionassistant://hit/{ruleHitId}`
-- Notes: Display name is 九夏; URL scheme kept as `actionassistant` for stability (not tied to Bundle ID). Notification category actions are stubs and must not run Shortcuts. ConfirmView flow is T6.
+- Notes: Display name is 九夏; URL scheme kept as `actionassistant` for stability (not tied to Bundle ID). Notification category actions are stubs and must not run Shortcuts. ConfirmView (T6) opens from this deep link.
+
+### 2026-12-09 — ConfirmView resolution (T6 / Q9 provisional)
+- Status: 临时默认（规格建议值）仍适用
+- Value: Confirm buttons write `userResolution` = confirmed / snoozed / dismissed; 「执行建议」only marks confirmed (Shortcuts launch deferred to T7); maps/payment `openURL` actions are filtered out of Confirm UI.
 
