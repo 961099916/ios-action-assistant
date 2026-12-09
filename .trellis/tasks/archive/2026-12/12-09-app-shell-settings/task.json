@@ -1,0 +1,33 @@
+{
+  "id": "app-shell-settings",
+  "name": "app-shell-settings",
+  "title": "T1 App shell + Settings shell",
+  "description": "SwiftUI Tab shell + AppSettings JSON persistence",
+  "status": "completed",
+  "dev_type": "feature",
+  "scope": null,
+  "package": null,
+  "priority": "P0",
+  "creator": "zhangjiahao",
+  "assignee": "zhangjiahao",
+  "createdAt": "2026-12-09",
+  "completedAt": "2026-12-09",
+  "branch": "961099916/t0-bootstrap",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": "https://github.com/961099916/ios-action-assistant/pull/1",
+  "subtasks": [],
+  "children": [],
+  "parent": null,
+  "relatedFiles": [
+    "ActionAssistant/App/",
+    "ActionAssistant/Settings/",
+    "ActionAssistant/Storage/",
+    "ActionAssistant/Rules/"
+  ],
+  "notes": "",
+  "meta": {
+    "card": "T1"
+  }
+}

@@ -1,0 +1,71 @@
+name: ActionAssistant
+options:
+  bundleIdPrefix: com.jiuxialb
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  BASE_SDK: iphoneos
+  TARGETED_DEVICE_FAMILY: "1,2"
+  SWIFT_VERSION: "5.9"
+  IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+targets:
+  ActionAssistant:
+    type: application
+    platform: iOS
+    sources:
+      - path: ActionAssistant
+        excludes:
+          - "**/.gitkeep"
+          - "Resources"
+      - path: ActionAssistant/Resources
+        buildPhase: resources
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.jiuxialb.AiAssistant
+      PRODUCT_NAME: ActionAssistant
+      INFOPLIST_KEY_CFBundleDisplayName: 九夏
+      INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+      INFOPLIST_KEY_UILaunchScreen_Generation: YES
+      INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+      INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+      GENERATE_INFOPLIST_FILE: YES
+      CURRENT_PROJECT_VERSION: 1
+      MARKETING_VERSION: 0.1.0
+      CODE_SIGN_STYLE: Automatic
+      DEVELOPMENT_TEAM: ""
+      CODE_SIGN_ENTITLEMENTS: ActionAssistant/ActionAssistant.entitlements
+      INFOPLIST_KEY_NSHealthShareUsageDescription: 九夏需要读取你的睡眠与静息心率等健康数据，以便根据恢复与睡眠情况本地提醒你。
+      INFOPLIST_KEY_NSHealthUpdateUsageDescription: 九夏默认不向健康写入数据；仅在你日后明确开启相关功能时才会写回。
+      INFOPLIST_KEY_UIBackgroundModes: "fetch processing"
+    info:
+      path: ActionAssistant/Info.plist
+      properties:
+        LSApplicationQueriesSchemes:
+          - shortcuts
+        CFBundleURLTypes:
+          - CFBundleTypeRole: Editor
+            CFBundleURLName: com.jiuxialb.AiAssistant.deeplink
+            CFBundleURLSchemes:
+              - actionassistant
+    entitlements:
+      path: ActionAssistant/ActionAssistant.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.background-delivery: true
+        com.apple.developer.usernotifications.time-sensitive: true
+    scheme:
+      testTargets:
+        - ActionAssistantTests
+  ActionAssistantTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: ActionAssistantTests
+    dependencies:
+      - target: ActionAssistant
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.jiuxialb.AiAssistantTests
+      GENERATE_INFOPLIST_FILE: YES
+      TEST_HOST: "$(BUILT_PRODUCTS_DIR)/ActionAssistant.app/ActionAssistant"
+      BUNDLE_LOADER: "$(TEST_HOST)"

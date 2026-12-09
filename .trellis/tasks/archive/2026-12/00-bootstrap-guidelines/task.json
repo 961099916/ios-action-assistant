@@ -1,0 +1,32 @@
+{
+  "id": "00-bootstrap-guidelines",
+  "name": "00-bootstrap-guidelines",
+  "title": "Bootstrap Guidelines",
+  "description": "Replace default Trellis web scaffolds with ios/healthkit/rules/notifications/guides layers for Action Assistant",
+  "status": "completed",
+  "dev_type": "docs",
+  "scope": null,
+  "package": null,
+  "priority": "P1",
+  "creator": "zhangjiahao",
+  "assignee": "zhangjiahao",
+  "createdAt": "2026-12-09",
+  "completedAt": "2026-12-09",
+  "branch": "961099916/t0-bootstrap",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": null,
+  "relatedFiles": [
+    ".trellis/spec/ios/",
+    ".trellis/spec/healthkit/",
+    ".trellis/spec/rules/",
+    ".trellis/spec/notifications/",
+    ".trellis/spec/guides/"
+  ],
+  "notes": "Completed as part of T0 bootstrap; default frontend/backend removed",
+  "meta": {}
+}
