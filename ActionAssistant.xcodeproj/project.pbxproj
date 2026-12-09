@@ -9,30 +9,51 @@
 /* Begin PBXBuildFile section */
 		00FE14D5A51B2DB782F0C298 /* HealthKitClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDBD39A0F81181A3A6741742 /* HealthKitClient.swift */; };
 		3372B23A0CDD1BAC9CFEB218 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C225E80FEDE8AACB2FBE35DC /* TodayView.swift */; };
+		47AE213C230058AD8B60C59A /* HealthContextFixture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CACEFC5917BED5F9E90A196 /* HealthContextFixture.swift */; };
+		4FD485C10B3CDB8591BC2404 /* HealthRawSamples.swift in Sources */ = {isa = PBXBuildFile; fileRef = 537DD71A7AD8A3B5105748A5 /* HealthRawSamples.swift */; };
 		58F32B21EC5678220EDF5054 /* ActionAssistantApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD9150112E7E3D76FA2CB62B /* ActionAssistantApp.swift */; };
 		5DDD36C287E030CCB3495500 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A3B50C77CB34388E696BB99 /* SettingsView.swift */; };
 		71250A437FAF205415A0D7FE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A3DD45E8B2C8334C27C21A2F /* Assets.xcassets */; };
 		7E462D30DE16032BE191D095 /* JSONFileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D88745AAE0C39ADA7233945 /* JSONFileStore.swift */; };
+		883A99A92289DC1BDD4B8B72 /* ContextBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E32C306FD27ADB5F875C6F3 /* ContextBuilder.swift */; };
 		8885F0A0F370083564375CA2 /* RulesPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A04D5152DE3892DA732F790 /* RulesPlaceholderView.swift */; };
 		A07C77C683547C3DBC246D68 /* HealthSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0C72A786CA085D1A5EFF67 /* HealthSession.swift */; };
 		BB08D4E1755E039330C6B15F /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14FE9115EBF01E4C59CEBE10 /* AppSettings.swift */; };
 		C0A9A3991AD117A3D0363C87 /* AppSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC4467ADCFE9CE820007C0EC /* AppSettingsStore.swift */; };
 		E10505A886139BEBB49F959B /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F5A03C75621120311D1DF35 /* ContentView.swift */; };
+		F377A17F9B7AB12A60466AA1 /* ContextBuilderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C45DBED0F21084E9F9F4A05 /* ContextBuilderTests.swift */; };
+		FC103F39D627F8D90B589ABC /* HealthContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8F72D4527DE4BECE1812A0F /* HealthContext.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		9B5E64D663142B1D19563112 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8C9CD146F36E6B91E960D4EC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C07FA725C8824A83F03C06A0;
+			remoteInfo = ActionAssistant;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		0CACEFC5917BED5F9E90A196 /* HealthContextFixture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthContextFixture.swift; sourceTree = "<group>"; };
 		0D88745AAE0C39ADA7233945 /* JSONFileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONFileStore.swift; sourceTree = "<group>"; };
 		14FE9115EBF01E4C59CEBE10 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		1F0C72A786CA085D1A5EFF67 /* HealthSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthSession.swift; sourceTree = "<group>"; };
 		3A3B50C77CB34388E696BB99 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		3F5A03C75621120311D1DF35 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		537DD71A7AD8A3B5105748A5 /* HealthRawSamples.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthRawSamples.swift; sourceTree = "<group>"; };
+		6F877A4F95EB7EA14A901EDF /* ActionAssistantTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ActionAssistantTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		7A04D5152DE3892DA732F790 /* RulesPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesPlaceholderView.swift; sourceTree = "<group>"; };
 		8281F1B300900AD220AB3A18 /* ActionAssistant.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ActionAssistant.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8A221AABE65A93E04C8699CC /* ActionAssistant.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ActionAssistant.entitlements; sourceTree = "<group>"; };
+		9C45DBED0F21084E9F9F4A05 /* ContextBuilderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContextBuilderTests.swift; sourceTree = "<group>"; };
+		9E32C306FD27ADB5F875C6F3 /* ContextBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContextBuilder.swift; sourceTree = "<group>"; };
 		A3DD45E8B2C8334C27C21A2F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BC4467ADCFE9CE820007C0EC /* AppSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingsStore.swift; sourceTree = "<group>"; };
 		BD9150112E7E3D76FA2CB62B /* ActionAssistantApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionAssistantApp.swift; sourceTree = "<group>"; };
 		C225E80FEDE8AACB2FBE35DC /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		F8F72D4527DE4BECE1812A0F /* HealthContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthContext.swift; sourceTree = "<group>"; };
 		FDBD39A0F81181A3A6741742 /* HealthKitClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitClient.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -40,7 +61,11 @@
 		200EDD1EABD9E6B095AF5B50 /* Health */ = {
 			isa = PBXGroup;
 			children = (
+				9E32C306FD27ADB5F875C6F3 /* ContextBuilder.swift */,
+				F8F72D4527DE4BECE1812A0F /* HealthContext.swift */,
+				0CACEFC5917BED5F9E90A196 /* HealthContextFixture.swift */,
 				FDBD39A0F81181A3A6741742 /* HealthKitClient.swift */,
+				537DD71A7AD8A3B5105748A5 /* HealthRawSamples.swift */,
 				1F0C72A786CA085D1A5EFF67 /* HealthSession.swift */,
 			);
 			path = Health;
@@ -50,8 +75,17 @@
 			isa = PBXGroup;
 			children = (
 				D48C990E109DA6342D228777 /* ActionAssistant */,
+				79C02EDCC2D3036452E30872 /* ActionAssistantTests */,
 				B3B2EDDD4245F05E9E79B53A /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		79C02EDCC2D3036452E30872 /* ActionAssistantTests */ = {
+			isa = PBXGroup;
+			children = (
+				9C45DBED0F21084E9F9F4A05 /* ContextBuilderTests.swift */,
+			);
+			path = ActionAssistantTests;
 			sourceTree = "<group>";
 		};
 		9104E8889407C143FD96E49C /* Storage */ = {
@@ -76,6 +110,7 @@
 			isa = PBXGroup;
 			children = (
 				8281F1B300900AD220AB3A18 /* ActionAssistant.app */,
+				6F877A4F95EB7EA14A901EDF /* ActionAssistantTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -115,6 +150,24 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		55B2F3D29AE225070ADE17BC /* ActionAssistantTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F90714CD0C9C3DB5ECB94E8F /* Build configuration list for PBXNativeTarget "ActionAssistantTests" */;
+			buildPhases = (
+				48D62ADF99D54958C70BD873 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				05217094B3DC237854A43846 /* PBXTargetDependency */,
+			);
+			name = ActionAssistantTests;
+			packageProductDependencies = (
+			);
+			productName = ActionAssistantTests;
+			productReference = 6F877A4F95EB7EA14A901EDF /* ActionAssistantTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		C07FA725C8824A83F03C06A0 /* ActionAssistant */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 1F4FEB9A13D0F5B3DD1AB8F5 /* Build configuration list for PBXNativeTarget "ActionAssistant" */;
@@ -163,6 +216,7 @@
 			projectRoot = "";
 			targets = (
 				C07FA725C8824A83F03C06A0 /* ActionAssistant */,
+				55B2F3D29AE225070ADE17BC /* ActionAssistantTests */,
 			);
 		};
 /* End PBXProject section */
@@ -179,6 +233,14 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		48D62ADF99D54958C70BD873 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F377A17F9B7AB12A60466AA1 /* ContextBuilderTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		726649BA28467FCDCDCCA214 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -187,7 +249,11 @@
 				BB08D4E1755E039330C6B15F /* AppSettings.swift in Sources */,
 				C0A9A3991AD117A3D0363C87 /* AppSettingsStore.swift in Sources */,
 				E10505A886139BEBB49F959B /* ContentView.swift in Sources */,
+				883A99A92289DC1BDD4B8B72 /* ContextBuilder.swift in Sources */,
+				FC103F39D627F8D90B589ABC /* HealthContext.swift in Sources */,
+				47AE213C230058AD8B60C59A /* HealthContextFixture.swift in Sources */,
 				00FE14D5A51B2DB782F0C298 /* HealthKitClient.swift in Sources */,
+				4FD485C10B3CDB8591BC2404 /* HealthRawSamples.swift in Sources */,
 				A07C77C683547C3DBC246D68 /* HealthSession.swift in Sources */,
 				7E462D30DE16032BE191D095 /* JSONFileStore.swift in Sources */,
 				8885F0A0F370083564375CA2 /* RulesPlaceholderView.swift in Sources */,
@@ -197,6 +263,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		05217094B3DC237854A43846 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C07FA725C8824A83F03C06A0 /* ActionAssistant */;
+			targetProxy = 9B5E64D663142B1D19563112 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		00D534F1E70AC28D34697584 /* Release */ = {
@@ -210,8 +284,8 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "行动助手";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "行动助手需要读取睡眠与心率等健康数据，以便按本地规则评估恢复状态并提醒你。";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "行动助手当前默认不写回健康数据；若未来开启写回，将仅用于你确认的记录。";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "行动助手需要读取你的睡眠与静息心率等健康数据，以便根据恢复与睡眠情况本地提醒你。";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "行动助手默认不向健康写入数据；仅在你日后明确开启相关功能时才会写回。";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIBackgroundModes = "fetch processing";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -229,6 +303,23 @@
 			};
 			name = Release;
 		};
+		143EFBDCC0C3B78F9F3E6194 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jiahao.ActionAssistantTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ActionAssistant.app/ActionAssistant";
+			};
+			name = Release;
+		};
 		9692892003473189D5D43CD0 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -240,8 +331,8 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "行动助手";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "行动助手需要读取睡眠与心率等健康数据，以便按本地规则评估恢复状态并提醒你。";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "行动助手当前默认不写回健康数据；若未来开启写回，将仅用于你确认的记录。";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "行动助手需要读取你的睡眠与静息心率等健康数据，以便根据恢复与睡眠情况本地提醒你。";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "行动助手默认不向健康写入数据；仅在你日后明确开启相关功能时才会写回。";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIBackgroundModes = "fetch processing";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -382,6 +473,23 @@
 			};
 			name = Release;
 		};
+		F9A10A75838ADE303E3829E7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.jiahao.ActionAssistantTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ActionAssistant.app/ActionAssistant";
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -399,6 +507,15 @@
 			buildConfigurations = (
 				9692892003473189D5D43CD0 /* Debug */,
 				00D534F1E70AC28D34697584 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F90714CD0C9C3DB5ECB94E8F /* Build configuration list for PBXNativeTarget "ActionAssistantTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F9A10A75838ADE303E3829E7 /* Debug */,
+				143EFBDCC0C3B78F9F3E6194 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

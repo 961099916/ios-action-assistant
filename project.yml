@@ -42,4 +42,17 @@ targets:
         com.apple.developer.healthkit.background-delivery: true
         com.apple.developer.usernotifications.time-sensitive: true
     scheme:
-      testTargets: []
+      testTargets:
+        - ActionAssistantTests
+  ActionAssistantTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: ActionAssistantTests
+    dependencies:
+      - target: ActionAssistant
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.jiahao.ActionAssistantTests
+      GENERATE_INFOPLIST_FILE: YES
+      TEST_HOST: "$(BUILT_PRODUCTS_DIR)/ActionAssistant.app/ActionAssistant"
+      BUNDLE_LOADER: "$(TEST_HOST)"

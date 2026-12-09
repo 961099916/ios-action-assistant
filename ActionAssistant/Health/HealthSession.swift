@@ -3,12 +3,10 @@ import HealthKit
 import Observation
 
 enum HealthConnectionState: Equatable {
-    /// Simulator / device without HealthKit.
     case unavailable
-    /// User has not tapped authorize yet.
     case needsAuthorization
     case loading
-    case ready(HealthOvernightSummary)
+    case ready(HealthContext)
     case empty(reason: String)
     case failed(message: String)
 
@@ -39,6 +37,8 @@ final class HealthSession {
 
     private(set) var state: HealthConnectionState
     private(set) var isRequesting = false
+    /// Latest aggregated context when ready (for T4+ consumers).
+    private(set) var context: HealthContext?
 
     var hasRequestedAuthorization: Bool {
         defaults.bool(forKey: requestedKey)
@@ -57,23 +57,27 @@ final class HealthSession {
     func refresh() async {
         guard await client.isHealthDataAvailable else {
             state = .unavailable
+            context = nil
             return
         }
 
         if !hasRequestedAuthorization {
             state = .needsAuthorization
+            context = nil
             return
         }
 
         state = .loading
         do {
-            let summary = try await client.fetchOvernightSummary()
-            if summary.sleepMinutes == nil && summary.restingHeartRateBPM == nil {
-                state = .empty(reason: "已请求授权，但未读到昨夜睡眠或静息心率。模拟器通常无数据，请用真机验证。")
+            let built = try await client.fetchHealthContext()
+            context = built
+            if built.hasAnyPrimaryMetric {
+                state = .ready(built)
             } else {
-                state = .ready(summary)
+                state = .empty(reason: "已请求授权，但未读到昨夜睡眠或静息心率。模拟器通常无数据，请用真机验证。")
             }
         } catch let error as HealthKitClientError {
+            context = nil
             switch error {
             case .healthDataUnavailable:
                 state = .unavailable
@@ -81,6 +85,7 @@ final class HealthSession {
                 state = .failed(message: error.localizedDescription)
             }
         } catch {
+            context = nil
             state = .failed(message: error.localizedDescription)
         }
     }
@@ -104,7 +109,6 @@ final class HealthSession {
             case .healthDataUnavailable:
                 state = .unavailable
             default:
-                // Privacy: deny vs empty is opaque for read; still mark requested and try refresh.
                 await refresh()
                 if case .failed = state { return }
                 if case .empty = state { return }

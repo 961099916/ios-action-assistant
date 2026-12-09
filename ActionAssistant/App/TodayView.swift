@@ -33,7 +33,7 @@ struct TodayView: View {
             } header: {
                 Text("HealthKit")
             } footer: {
-                Text("只读睡眠与静息心率等（Q5）。完整聚合在 T3；模拟器请看「须真机 / 无数据」空态。")
+                Text("摘要来自 HealthContext（ContextBuilder）。只读；打磨空态见 T9。")
             }
         }
         .navigationTitle("今日")
@@ -53,24 +53,18 @@ struct TodayView: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         case .needsAuthorization:
-            Text("尚未请求健康数据授权。授权后将显示昨夜睡眠与静息心率粗摘要。")
+            Text("尚未请求健康数据授权。授权后将显示 HealthContext 粗摘要。")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         case .loading:
             HStack(spacing: 8) {
                 ProgressView()
-                Text("正在读取健康数据…")
+                Text("正在读取并聚合健康数据…")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
-        case .ready(let summary):
-            VStack(alignment: .leading, spacing: 6) {
-                metricRow("昨夜睡眠", value: formatSleep(summary.sleepMinutes))
-                metricRow("静息心率", value: formatRHR(summary.restingHeartRateBPM))
-                if let hrv = summary.hrvSDNNMilliseconds {
-                    metricRow("HRV SDNN", value: String(format: "%.0f ms", hrv))
-                }
-            }
+        case .ready(let context):
+            contextMetrics(context)
         case .empty(let reason):
             Text(reason)
                 .font(.subheadline)
@@ -79,6 +73,23 @@ struct TodayView: View {
             Text(message)
                 .font(.subheadline)
                 .foregroundStyle(.red)
+        }
+    }
+
+    @ViewBuilder
+    private func contextMetrics(_ context: HealthContext) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            metricRow("昨夜睡眠", value: formatSleep(context.sleepMinutesLastNight))
+            if context.deepMinutes != nil || context.coreOrLightMinutes != nil || context.remMinutes != nil {
+                metricRow(
+                    "分期",
+                    value: stageSummary(context)
+                )
+            }
+            metricRow("静息心率", value: formatRHR(context.restingHeartRate))
+            if let hrv = context.hrvSDNN {
+                metricRow("HRV SDNN", value: String(format: "%.0f ms", hrv))
+            }
         }
     }
 
@@ -111,6 +122,15 @@ struct TodayView: View {
         }())
     }
 
+    private func stageSummary(_ context: HealthContext) -> String {
+        var parts: [String] = []
+        if let deep = context.deepMinutes { parts.append("深\(deep)") }
+        if let core = context.coreOrLightMinutes { parts.append("浅\(core)") }
+        if let rem = context.remMinutes { parts.append("REM\(rem)") }
+        if let awake = context.awakeMinutes { parts.append("醒\(awake)") }
+        return parts.isEmpty ? "无分期" : parts.joined(separator: " · ") + " 分"
+    }
+
     private func metricRow(_ title: String, value: String) -> some View {
         HStack {
             Text(title)
@@ -135,8 +155,20 @@ struct TodayView: View {
     }
 }
 
-#Preview("未授权") {
-    NavigationStack {
-        TodayView(isGloballyEnabled: true, healthSession: HealthSession())
+#Preview("Fixture 摘要") {
+    let context = ContextBuilder.build(from: HealthContextFixture.overnightWithHRV())
+    return NavigationStack {
+        List {
+            Section {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("今日摘要（fixture）")
+                        .font(.headline)
+                    Text("昨夜睡眠 \(context.sleepMinutesLastNight.map(String.init) ?? "—") 分")
+                    Text("RHR \(context.restingHeartRate.map { String(format: "%.0f", $0) } ?? "—") bpm")
+                    Text("HRV \(context.hrvSDNN.map { String(format: "%.0f", $0) } ?? "—") ms")
+                }
+            }
+        }
+        .navigationTitle("今日")
     }
 }

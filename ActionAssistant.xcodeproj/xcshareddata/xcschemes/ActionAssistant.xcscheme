@@ -40,6 +40,17 @@
          </BuildableReference>
       </MacroExpansion>
       <Testables>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "55B2F3D29AE225070ADE17BC"
+               BuildableName = "ActionAssistantTests.xctest"
+               BlueprintName = "ActionAssistantTests"
+               ReferencedContainer = "container:ActionAssistant.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>
