@@ -10,7 +10,7 @@ CI 产出的是**未签名** IPA。GitHub Actions **不需要**付费 Apple Deve
 | Workflow | `.github/workflows/ios-sidestore-ipa.yml`（`iOS SideStore IPA`） |
 | Artifact name | `jiuxia-sidestore-ipa` |
 | IPA file | `Jiuxia-unsigned.ipa` |
-| Triggers | push to `main`, `workflow_dispatch` |
+| Triggers | push / PR to `main`, `workflow_dispatch` |
 | Local build | `scripts/ios/package-unsigned-ipa.sh` → `dist/ios/Jiuxia-unsigned.ipa` |
 
 ## Free / sideload path vs paid gap

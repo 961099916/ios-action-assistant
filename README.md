@@ -29,7 +29,7 @@ open ActionAssistant.xcodeproj
 
 ## SideStore IPA (CI, unsigned)
 
-GitHub Actions workflow **iOS SideStore IPA** (`.github/workflows/ios-sidestore-ipa.yml`) builds an **unsigned** device IPA on push to `main` and `workflow_dispatch`. No paid Apple Developer account and no signing secrets in the repo — SideStore re-signs on the phone with a free Apple ID.
+GitHub Actions workflow **iOS SideStore IPA** (`.github/workflows/ios-sidestore-ipa.yml`) builds an **unsigned** device IPA on push/PR to `main` and `workflow_dispatch`. No paid Apple Developer account and no signing secrets in the repo — SideStore re-signs on the phone with a free Apple ID.
 
 - Artifact: `jiuxia-sidestore-ipa` → `Jiuxia-unsigned.ipa`
 - Install + ~7-day refresh / Shortcuts auto-renewal: **[`docs/sidestore.md`](docs/sidestore.md)**
