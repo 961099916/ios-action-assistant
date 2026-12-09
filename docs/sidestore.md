@@ -10,7 +10,9 @@ CI 产出的是**未签名** IPA。GitHub Actions **不需要**付费 Apple Deve
 | Workflow | `.github/workflows/ios-sidestore-ipa.yml`（`iOS SideStore IPA`） |
 | Artifact name | `jiuxia-sidestore-ipa` |
 | IPA file | `Jiuxia-unsigned.ipa` |
-| Triggers | push / PR to `main`, `workflow_dispatch` |
+| Release tag | `sidestore-ipa-latest` (create-or-update on every successful main / `workflow_dispatch` build) |
+| Stable Release URL | https://github.com/961099916/ios-action-assistant/releases/download/sidestore-ipa-latest/Jiuxia-unsigned.ipa |
+| Triggers | push / PR to `main`, `workflow_dispatch` (Release publish skips `pull_request`) |
 | Local build | `scripts/ios/package-unsigned-ipa.sh` → `dist/ios/Jiuxia-unsigned.ipa` |
 
 ## Free / sideload path vs paid gap
@@ -26,7 +28,29 @@ What free Personal Team still imposes (Apple limits, not CI gaps):
 
 Paid Developer Program ($99/year) is **optional**: longer-lived profiles (~1 year), more app slots, TestFlight / App Store. Not assumed here.
 
-## Download the IPA from Actions
+## Download the IPA (preferred: Release URL)
+
+Stable Release asset (refreshed whenever CI publishes on `main` or via **Run workflow**):
+
+https://github.com/961099916/ios-action-assistant/releases/download/sidestore-ipa-latest/Jiuxia-unsigned.ipa
+
+Release page: https://github.com/961099916/ios-action-assistant/releases/tag/sidestore-ipa-latest
+
+This URL avoids hunting Actions artifacts. The repo is currently **private**, so the browser/`curl` download still needs a GitHub account with access (anonymous requests return 404). If the repo is made public later, the same URL becomes fully login-free.
+
+1. Open the URL above while signed into GitHub (phone Safari or computer), or use `gh release download` below.
+2. SideStore → **My Apps** → **+** → import `Jiuxia-unsigned.ipa` → Install (see below).
+
+```bash
+# Authenticated (works while the repo is private):
+gh release download sidestore-ipa-latest -R 961099916/ios-action-assistant -p Jiuxia-unsigned.ipa
+
+# Anonymous curl only works after the repo is public:
+curl -L -o Jiuxia-unsigned.ipa \
+  https://github.com/961099916/ios-action-assistant/releases/download/sidestore-ipa-latest/Jiuxia-unsigned.ipa
+```
+
+## Download from Actions (artifact; needs GitHub login)
 
 1. Open the repo on GitHub → **Actions** → workflow **iOS SideStore IPA**.
 2. Open a green run on `main`, or click **Run workflow** (`workflow_dispatch`) and wait for it to finish.

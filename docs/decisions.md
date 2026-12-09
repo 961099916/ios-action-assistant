@@ -43,6 +43,11 @@ Updated: 2026-12-09 (Q1/Q7 settled; T5–T10 MVP §11.1 acceptance recorded; Sid
 - Value: GitHub Actions builds an unsigned `Jiuxia-unsigned.ipa` (`CODE_SIGNING_ALLOWED=NO`); artifact `jiuxia-sidestore-ipa`; no paid Apple membership and no signing secrets in CI. SideStore/AltStore re-signs with free Apple ID; ~7-day refresh documented in `docs/sidestore.md`.
 - Notes: Optional paid Program remains out of scope; free-path limits (3 apps, 7-day expiry, entitlement quirks) are documented, not worked around with invented secrets.
 
+### 2026-12-09 — SideStore Release URL (`sidestore-ipa-latest`)
+- Status: 工程约定
+- Value: Successful main / `workflow_dispatch` builds create-or-update GitHub Release tag `sidestore-ipa-latest` with asset `Jiuxia-unsigned.ipa` (`contents: write` via `GITHUB_TOKEN` only). Stable URL: `https://github.com/961099916/ios-action-assistant/releases/download/sidestore-ipa-latest/Jiuxia-unsigned.ipa`. PRs still build the artifact but do not publish the Release.
+
+
 ### 2026-12-09 — Notification deep link scheme (T5)
 - Status: 已裁定（工程约定）
 - Value: `actionassistant://hit/{ruleHitId}`
