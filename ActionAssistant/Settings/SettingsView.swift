@@ -68,6 +68,9 @@ struct SettingsView: View {
                     navigationStore.openHit(id: latest.id, store: hitStore)
                 }
                 .disabled(hitStore.hits.isEmpty)
+                Button("评估规则（fixture，尊重冷却/静音）") {
+                    Task { await runPlannerWithFixture() }
+                }
                 if let notificationMessage {
                     Text(notificationMessage)
                         .font(.footnote)
@@ -76,7 +79,7 @@ struct SettingsView: View {
             } header: {
                 Text("通知")
             } footer: {
-                Text("Q11 临时默认：alert+sound，无 badge/critical。点通知或深链打开 ConfirmView；通知扩展内不跑 Shortcuts。")
+                Text("Q11：alert+sound。测试通知绕过冷却便于调试；「评估规则」走 ActionPlanner。点通知按 payload 路径（确认页 / Shortcuts）执行；扩展内不跑 Shortcuts。")
             }
 
             Section {
@@ -97,7 +100,7 @@ struct SettingsView: View {
             } header: {
                 Text("半自动路径")
             } footer: {
-                Text("须在「快捷指令」App 中**自己创建**与上方同名的指令；九夏只用前台 shortcuts://run-shortcut 拉起，不会也不可能用私有 API 替你安装。路径切换与冷却/静音完整逻辑在 T8。后台禁止静默调用。")
+                Text("US-04：切换路径后，下一条通知的 payload 会带上该路径；点击后走确认页或前台 Shortcuts。须自建同名快捷指令；禁止后台静默调用。")
             }
 
             Section {
@@ -119,7 +122,28 @@ struct SettingsView: View {
             } header: {
                 Text("静音时段")
             } footer: {
-                Text("静音窗内尊重 quietHoursRespect（T8 落地）。当前仅为可持久化占位。")
+                Text("启用后，quietHoursRespect=true 的规则在窗内会被 ActionPlanner 跳过（可在下方调试区看到原因）。")
+            }
+
+            if !navigationStore.lastPlanSkips.isEmpty || navigationStore.lastPlanScheduledCount > 0 {
+                Section {
+                    LabeledContent("最近调度") {
+                        Text("\(navigationStore.lastPlanScheduledCount) 条")
+                    }
+                    ForEach(navigationStore.lastPlanSkips) { skip in
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("\(skip.ruleId) · \(skip.reason.rawValue)")
+                                .font(.caption.monospaced())
+                            Text(skip.detail)
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                } header: {
+                    Text("ActionPlanner 调试")
+                } footer: {
+                    Text("冷却期内同 ruleId 不重复调度；静音跳过原因可见。")
+                }
             }
 
             Section {
@@ -186,6 +210,55 @@ struct SettingsView: View {
         do {
             try await ShortcutsBridge.run(name: name, input: "九夏试跑")
             notificationMessage = "已请求打开快捷指令「\(name)」。若未跳转，请确认已自建同名指令。"
+        } catch {
+            notificationMessage = error.localizedDescription
+        }
+    }
+
+    /// Short-sleep fixture through ActionPlanner (cooldown + quiet respected).
+    private func runPlannerWithFixture() async {
+        var context = HealthContext.empty
+        context.asOf = Date()
+        context.sleepMinutesLastNight = 360
+        context.restingHeartRate = 72
+
+        let rules = RuleCatalog.loadBuiltInOrEmpty()
+        let result = ActionPlanner.plan(
+            rules: rules,
+            context: context,
+            settings: store.settings,
+            recentHits: hitStore.hits
+        )
+        navigationStore.recordPlan(result)
+
+        guard !result.scheduled.isEmpty else {
+            let reasons = result.skipped
+                .filter { $0.reason == .cooldown || $0.reason == .quietHours || $0.reason == .globallyDisabled }
+                .map { "\($0.ruleId):\($0.reason.rawValue)" }
+                .joined(separator: ", ")
+            notificationMessage = reasons.isEmpty
+                ? "未调度：条件未命中或无启用规则。"
+                : "未调度（冷却/静音/全局）：\(reasons)"
+            return
+        }
+
+        await refreshNotificationStatus()
+        do {
+            if NotificationService.shared.authorizationStatus == .notDetermined {
+                _ = try await NotificationService.shared.requestAuthorization()
+                await refreshNotificationStatus()
+            }
+            for hit in result.scheduled {
+                hitStore.upsert(hit)
+                try await NotificationService.shared.scheduleRuleHitNotification(
+                    hit: hit,
+                    executionPath: result.executionPath,
+                    delaySeconds: 1
+                )
+            }
+            notificationMessage =
+                "已按路径 \(result.executionPath.displayName) 调度 \(result.scheduled.count) 条；跳过 \(result.skipped.count) 条。"
+            navigationStore.bannerMessage = notificationMessage
         } catch {
             notificationMessage = error.localizedDescription
         }

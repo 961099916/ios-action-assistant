@@ -46,6 +46,10 @@ final class RuleHitStore {
         hits.first { $0.id == id }
     }
 
+    func latestFired(ruleId: String) -> PersistedRuleHit? {
+        ActionPlanner.latestFired(ruleId: ruleId, in: hits)
+    }
+
     /// Idempotent: writing the same resolution again is a no-op success.
     @discardableResult
     func applyResolution(id: UUID, resolution: UserResolution, at date: Date = Date()) -> PersistedRuleHit? {

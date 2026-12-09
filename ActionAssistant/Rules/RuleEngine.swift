@@ -16,7 +16,7 @@ enum RuleEngine {
 
         var hits: [RuleHit] = []
         for rule in active {
-            // Quiet hours / cooldown are ActionPlanner concerns (T8); T4 only evaluates `when`.
+            // Quiet hours / cooldown live in ActionPlanner; this path only evaluates `when`.
             guard ConditionEvaluator.evaluate(rule.when, context: context, settings: settings) else {
                 continue
             }

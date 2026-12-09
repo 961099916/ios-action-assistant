@@ -40,7 +40,8 @@ final class NotificationService: NSObject {
     private let center: UNUserNotificationCenter
     private(set) var authorizationStatus: UNAuthorizationStatus = .notDetermined
 
-    var onOpenHit: ((UUID) -> Void)?
+    /// hitId + executionPath stamped on the notification (nil if missing).
+    var onOpenHit: ((UUID, SemiAutoPath?) -> Void)?
 
     init(center: UNUserNotificationCenter = .current()) {
         self.center = center
@@ -152,7 +153,7 @@ extension NotificationService: UNUserNotificationCenterDelegate {
         _ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse
     ) async {
-        // Category actions are stubs for T5/T6 — do not run Shortcuts here.
+        // Never invoke Shortcuts from the notification extension / action delivery itself.
         let userInfo = response.notification.request.content.userInfo
         guard
             let raw = userInfo[NotificationUserInfoKey.ruleHitId] as? String,
@@ -170,8 +171,11 @@ extension NotificationService: UNUserNotificationCenterDelegate {
             break
         }
 
+        let pathRaw = userInfo[NotificationUserInfoKey.executionPath] as? String
+        let path = pathRaw.flatMap(SemiAutoPath.init(rawValue:))
+
         await MainActor.run {
-            onOpenHit?(id)
+            onOpenHit?(id, path)
         }
     }
 }

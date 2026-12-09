@@ -9,6 +9,9 @@ final class AppNavigationStore {
     var bannerMessage: String?
     /// Drives ConfirmView sheet presentation.
     var isConfirmPresented: Bool = false
+    /// Last ActionPlanner skip lines (cooldown / quiet) for Settings debug.
+    var lastPlanSkips: [PlanSkip] = []
+    var lastPlanScheduledCount: Int = 0
 
     func openHit(id: UUID, store: RuleHitStore) {
         pendingHitId = id
@@ -27,5 +30,10 @@ final class AppNavigationStore {
 
     func clearBanner() {
         bannerMessage = nil
+    }
+
+    func recordPlan(_ result: PlanResult) {
+        lastPlanSkips = result.skipped
+        lastPlanScheduledCount = result.scheduled.count
     }
 }

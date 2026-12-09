@@ -4,7 +4,7 @@
 - Status: 临时默认（规格建议值） | 已裁定 | 废弃
 - Change a row → bump "Updated"; do not delete history (add a dated note under the row).
 
-Updated: 2026-12-09 (Q1/Q7 settled; T5–T7 ShortcutsBridge foreground run-shortcut)
+Updated: 2026-12-09 (Q1/Q7 settled; T5–T8 ActionPlanner path/cooldown/quiet)
 
 ## Open / provisional (from vault §13)
 
@@ -50,4 +50,8 @@ Updated: 2026-12-09 (Q1/Q7 settled; T5–T7 ShortcutsBridge foreground run-short
 ### 2026-12-09 — ShortcutsBridge (T7 / Q6 provisional)
 - Status: 临时默认（规格建议值）仍适用
 - Value: Foreground-only `shortcuts://run-shortcut` (+ optional x-callback); Settings `defaultShortcutName`; user must create the shortcut themselves — no private API install; never invoke from notification extension / background.
+
+### 2026-12-09 — ActionPlanner path / cooldown / quiet (T8 / US-04)
+- Status: 临时默认（规格建议值）仍适用
+- Value: Notification payload stamps `executionPath` from Settings; tap routes Confirm vs foreground Shortcuts. Cooldown by `ruleId` + `cooldownHours`; quiet window skips when `quietHoursRespect`. Skip reasons visible in Settings debug.
 
