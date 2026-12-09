@@ -1,0 +1,33 @@
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# macOS
+.DS_Store
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+Package.resolved
+
+# Secrets / signing private material
+secrets/
+*.pem
+*.p12
+*.mobileprovision
+*.provisionprofile
+AuthKey_*.p8
+**/Secrets.xcconfig
+**/Signing.xcconfig
+.env
+.env.*
+
+# Misc
+*.log
+.idea/
+.vscode/

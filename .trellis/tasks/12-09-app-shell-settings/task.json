@@ -1,0 +1,28 @@
+{
+  "id": "app-shell-settings",
+  "name": "app-shell-settings",
+  "title": "T1 App shell + Settings shell",
+  "description": "SwiftUI Tab Today/Rules/Settings with AppSettings persistence stub",
+  "status": "planning",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P0",
+  "creator": "zhangjiahao",
+  "assignee": "zhangjiahao",
+  "createdAt": "2026-12-09",
+  "completedAt": null,
+  "branch": null,
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {
+    "card": "T1"
+  }
+}

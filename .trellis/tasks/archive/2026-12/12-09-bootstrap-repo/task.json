@@ -1,0 +1,37 @@
+{
+  "id": "bootstrap-repo",
+  "name": "bootstrap-repo",
+  "title": "T0 Bootstrap repo Xcode Trellis",
+  "description": "Scaffold Xcode SwiftUI App, docs/AGENTS/decisions, Trellis specs, push PR to main",
+  "status": "completed",
+  "dev_type": "chore",
+  "scope": null,
+  "package": null,
+  "priority": "P0",
+  "creator": "zhangjiahao",
+  "assignee": "zhangjiahao",
+  "createdAt": "2026-12-09",
+  "completedAt": "2026-12-09",
+  "branch": "961099916/t0-bootstrap",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": null,
+  "relatedFiles": [
+    "ActionAssistant.xcodeproj/",
+    "ActionAssistant/",
+    "AGENTS.md",
+    "docs/",
+    ".trellis/",
+    "project.yml",
+    ".gitignore",
+    "README.md"
+  ],
+  "notes": "",
+  "meta": {
+    "card": "T0"
+  }
+}
