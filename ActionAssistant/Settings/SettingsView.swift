@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @Bindable var store: AppSettingsStore
+    @Bindable var healthSession: HealthSession
 
     var body: some View {
         Form {
@@ -9,6 +10,26 @@ struct SettingsView: View {
                 Toggle("启用规则与提醒", isOn: binding(\.isGloballyEnabled))
             } footer: {
                 Text("关闭后将暂停规则评估与提醒（后续任务接入）。")
+            }
+
+            Section {
+                LabeledContent("健康数据") {
+                    Text(healthSession.state.statusLabel)
+                        .foregroundStyle(.secondary)
+                }
+                Button {
+                    Task { await healthSession.requestAuthorizationAndRefresh() }
+                } label: {
+                    Text(healthSession.hasRequestedAuthorization ? "重新请求 HealthKit 授权" : "授权 HealthKit 读取")
+                }
+                .disabled(healthSession.isRequesting || {
+                    if case .unavailable = healthSession.state { return true }
+                    return false
+                }())
+            } header: {
+                Text("HealthKit")
+            } footer: {
+                Text("只读；不写回健康数据（Q5 临时默认）。真机可验证同意/拒绝；拒绝后读取仍可能表现为无数据（系统隐私设计）。")
             }
 
             Section {
@@ -125,6 +146,6 @@ struct SettingsView: View {
 
 #Preview {
     NavigationStack {
-        SettingsView(store: AppSettingsStore())
+        SettingsView(store: AppSettingsStore(), healthSession: HealthSession())
     }
 }

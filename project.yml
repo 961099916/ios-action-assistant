@@ -32,8 +32,8 @@ targets:
       CODE_SIGN_STYLE: Automatic
       DEVELOPMENT_TEAM: ""
       CODE_SIGN_ENTITLEMENTS: ActionAssistant/ActionAssistant.entitlements
-      INFOPLIST_KEY_NSHealthShareUsageDescription: 行动助手需要读取睡眠与心率等健康数据，以便按本地规则评估恢复状态并提醒你。
-      INFOPLIST_KEY_NSHealthUpdateUsageDescription: 行动助手当前默认不写回健康数据；若未来开启写回，将仅用于你确认的记录。
+      INFOPLIST_KEY_NSHealthShareUsageDescription: 行动助手需要读取你的睡眠与静息心率等健康数据，以便根据恢复与睡眠情况本地提醒你。
+      INFOPLIST_KEY_NSHealthUpdateUsageDescription: 行动助手默认不向健康写入数据；仅在你日后明确开启相关功能时才会写回。
       INFOPLIST_KEY_UIBackgroundModes: "fetch processing"
     entitlements:
       path: ActionAssistant/ActionAssistant.entitlements

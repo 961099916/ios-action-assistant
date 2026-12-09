@@ -7,12 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		00FE14D5A51B2DB782F0C298 /* HealthKitClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDBD39A0F81181A3A6741742 /* HealthKitClient.swift */; };
 		3372B23A0CDD1BAC9CFEB218 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C225E80FEDE8AACB2FBE35DC /* TodayView.swift */; };
 		58F32B21EC5678220EDF5054 /* ActionAssistantApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD9150112E7E3D76FA2CB62B /* ActionAssistantApp.swift */; };
 		5DDD36C287E030CCB3495500 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A3B50C77CB34388E696BB99 /* SettingsView.swift */; };
 		71250A437FAF205415A0D7FE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A3DD45E8B2C8334C27C21A2F /* Assets.xcassets */; };
 		7E462D30DE16032BE191D095 /* JSONFileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D88745AAE0C39ADA7233945 /* JSONFileStore.swift */; };
 		8885F0A0F370083564375CA2 /* RulesPlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A04D5152DE3892DA732F790 /* RulesPlaceholderView.swift */; };
+		A07C77C683547C3DBC246D68 /* HealthSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0C72A786CA085D1A5EFF67 /* HealthSession.swift */; };
 		BB08D4E1755E039330C6B15F /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14FE9115EBF01E4C59CEBE10 /* AppSettings.swift */; };
 		C0A9A3991AD117A3D0363C87 /* AppSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC4467ADCFE9CE820007C0EC /* AppSettingsStore.swift */; };
 		E10505A886139BEBB49F959B /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F5A03C75621120311D1DF35 /* ContentView.swift */; };
@@ -21,6 +23,7 @@
 /* Begin PBXFileReference section */
 		0D88745AAE0C39ADA7233945 /* JSONFileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSONFileStore.swift; sourceTree = "<group>"; };
 		14FE9115EBF01E4C59CEBE10 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		1F0C72A786CA085D1A5EFF67 /* HealthSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthSession.swift; sourceTree = "<group>"; };
 		3A3B50C77CB34388E696BB99 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		3F5A03C75621120311D1DF35 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		7A04D5152DE3892DA732F790 /* RulesPlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesPlaceholderView.swift; sourceTree = "<group>"; };
@@ -30,9 +33,19 @@
 		BC4467ADCFE9CE820007C0EC /* AppSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingsStore.swift; sourceTree = "<group>"; };
 		BD9150112E7E3D76FA2CB62B /* ActionAssistantApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActionAssistantApp.swift; sourceTree = "<group>"; };
 		C225E80FEDE8AACB2FBE35DC /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		FDBD39A0F81181A3A6741742 /* HealthKitClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitClient.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		200EDD1EABD9E6B095AF5B50 /* Health */ = {
+			isa = PBXGroup;
+			children = (
+				FDBD39A0F81181A3A6741742 /* HealthKitClient.swift */,
+				1F0C72A786CA085D1A5EFF67 /* HealthSession.swift */,
+			);
+			path = Health;
+			sourceTree = "<group>";
+		};
 		65583C5EA6EB0835E94A835A = {
 			isa = PBXGroup;
 			children = (
@@ -81,6 +94,7 @@
 			isa = PBXGroup;
 			children = (
 				C5B2C3151F159B932317102B /* App */,
+				200EDD1EABD9E6B095AF5B50 /* Health */,
 				FF770A0C403BCFBD022C253D /* Rules */,
 				A5219AB17F0E0F651D78D43A /* Settings */,
 				9104E8889407C143FD96E49C /* Storage */,
@@ -173,6 +187,8 @@
 				BB08D4E1755E039330C6B15F /* AppSettings.swift in Sources */,
 				C0A9A3991AD117A3D0363C87 /* AppSettingsStore.swift in Sources */,
 				E10505A886139BEBB49F959B /* ContentView.swift in Sources */,
+				00FE14D5A51B2DB782F0C298 /* HealthKitClient.swift in Sources */,
+				A07C77C683547C3DBC246D68 /* HealthSession.swift in Sources */,
 				7E462D30DE16032BE191D095 /* JSONFileStore.swift in Sources */,
 				8885F0A0F370083564375CA2 /* RulesPlaceholderView.swift in Sources */,
 				5DDD36C287E030CCB3495500 /* SettingsView.swift in Sources */,

@@ -2,11 +2,15 @@ import SwiftUI
 
 struct ContentView: View {
     @Bindable var settingsStore: AppSettingsStore
+    @Bindable var healthSession: HealthSession
 
     var body: some View {
         TabView {
             NavigationStack {
-                TodayView(isGloballyEnabled: settingsStore.settings.isGloballyEnabled)
+                TodayView(
+                    isGloballyEnabled: settingsStore.settings.isGloballyEnabled,
+                    healthSession: healthSession
+                )
             }
             .tabItem {
                 Label("今日", systemImage: "sun.max")
@@ -20,7 +24,7 @@ struct ContentView: View {
             }
 
             NavigationStack {
-                SettingsView(store: settingsStore)
+                SettingsView(store: settingsStore, healthSession: healthSession)
             }
             .tabItem {
                 Label("设置", systemImage: "gearshape")
@@ -30,5 +34,8 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView(settingsStore: AppSettingsStore())
+    ContentView(
+        settingsStore: AppSettingsStore(),
+        healthSession: HealthSession()
+    )
 }

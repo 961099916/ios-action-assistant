@@ -1,0 +1,33 @@
+{
+  "id": "healthkit-client-auth",
+  "name": "healthkit-client-auth",
+  "title": "T2 HealthKitClient + auth UI",
+  "description": "Read-only HealthKit client for sleep+RHR with Today/Settings auth UI and simulator empty states",
+  "status": "completed",
+  "dev_type": "feature",
+  "scope": null,
+  "package": null,
+  "priority": "P0",
+  "creator": "zhangjiahao",
+  "assignee": "zhangjiahao",
+  "createdAt": "2026-12-09",
+  "completedAt": "2026-12-09",
+  "branch": "961099916/t0-bootstrap",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": "https://github.com/961099916/ios-action-assistant/pull/1",
+  "subtasks": [],
+  "children": [],
+  "parent": null,
+  "relatedFiles": [
+    "ActionAssistant/Health/",
+    "ActionAssistant/App/TodayView.swift",
+    "ActionAssistant/Settings/SettingsView.swift",
+    "project.yml"
+  ],
+  "notes": "",
+  "meta": {
+    "card": "T2"
+  }
+}
