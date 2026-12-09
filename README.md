@@ -4,6 +4,16 @@
 
 **半自动须用户点通知或确认页；禁止承诺后台静默操控其它 App。**
 
+## Shortcuts（须用户自建）
+
+九夏通过前台 `shortcuts://run-shortcut?name=…` 拉起你在「快捷指令」App 里**事先创建的同名指令**。
+
+1. 打开系统「快捷指令」，新建指令，名称与设置里「默认快捷指令名」一致（例如「恢复夜」）。
+2. 在设置填写该名称；确认页「执行建议」或设置「试跑默认快捷指令」会前台跳转。
+3. App **不会**、也无法用私有 API 替你安装指令；**禁止**后台静默调用。
+
+完整「确认页 vs Shortcuts」路径切换与冷却/静音见后续 T8。
+
 ## Open in Xcode
 
 ```bash
@@ -32,7 +42,7 @@ xcodebuild -scheme ActionAssistant -destination 'platform=iOS Simulator,name=iPh
 | `AGENTS.md` | AI entry: read order, hard limits, Trellis pointer |
 | `.trellis/` | Trellis workflow / specs / tasks |
 
-主规格章节与任务卡附录在 Obsidian vault（路径见 `docs/product-spec-pointer.md`）。下一张任务卡：**T4 · RuleEngine + 内置规则 JSON**。
+主规格章节与任务卡附录在 Obsidian vault（路径见 `docs/product-spec-pointer.md`）。下一张任务卡：**T8 · 路径切换 + 冷却/静音**。
 
 ## Layout
 

@@ -89,8 +89,15 @@ struct SettingsView: View {
                 TextField("默认快捷指令名", text: binding(\.defaultShortcutName))
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
+
+                Button("试跑默认快捷指令（前台）") {
+                    Task { await tryRunDefaultShortcut() }
+                }
+                .disabled(store.settings.defaultShortcutName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             } header: {
                 Text("半自动路径")
+            } footer: {
+                Text("须在「快捷指令」App 中**自己创建**与上方同名的指令；九夏只用前台 shortcuts://run-shortcut 拉起，不会也不可能用私有 API 替你安装。路径切换与冷却/静音完整逻辑在 T8。后台禁止静默调用。")
             }
 
             Section {
@@ -174,6 +181,16 @@ struct SettingsView: View {
         }
     }
 
+    private func tryRunDefaultShortcut() async {
+        let name = store.settings.defaultShortcutName.trimmingCharacters(in: .whitespacesAndNewlines)
+        do {
+            try await ShortcutsBridge.run(name: name, input: "九夏试跑")
+            notificationMessage = "已请求打开快捷指令「\(name)」。若未跳转，请确认已自建同名指令。"
+        } catch {
+            notificationMessage = error.localizedDescription
+        }
+    }
+
     private func fireTestNotification() async {
         await refreshNotificationStatus()
         do {
@@ -182,14 +199,19 @@ struct SettingsView: View {
                 await refreshNotificationStatus()
             }
 
+            var actions: [ActionSpec] = [
+                ActionSpec(kind: "confirmInApp", confirmTitle: "测试确认", confirmDetail: "可执行建议 / 稍后 / 忽略"),
+            ]
+            let shortcut = store.settings.defaultShortcutName.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !shortcut.isEmpty {
+                actions.append(ActionSpec(kind: "runShortcut", shortcutName: shortcut))
+            }
             let hit = RuleHit(
                 ruleId: "debug.test_notification",
                 title: "九夏测试通知",
                 reasonSummary: "这是一条测试通知。点击应打开确认页。深链：\(DeepLink.scheme)://hit/{id}",
                 contextSnapshot: .empty,
-                suggestedActions: [
-                    ActionSpec(kind: "confirmInApp", confirmTitle: "测试确认", confirmDetail: "可执行建议 / 稍后 / 忽略"),
-                ]
+                suggestedActions: actions
             )
             hitStore.upsert(hit)
             try await NotificationService.shared.scheduleRuleHitNotification(

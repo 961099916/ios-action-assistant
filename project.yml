@@ -41,6 +41,8 @@ targets:
     info:
       path: ActionAssistant/Info.plist
       properties:
+        LSApplicationQueriesSchemes:
+          - shortcuts
         CFBundleURLTypes:
           - CFBundleTypeRole: Editor
             CFBundleURLName: com.jiuxialb.AiAssistant.deeplink

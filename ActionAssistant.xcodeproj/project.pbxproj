@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		00855A303793CD4290B48258 /* ShortcutsBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91493120001FE7B78B3ABB4E /* ShortcutsBridge.swift */; };
 		00FE14D5A51B2DB782F0C298 /* HealthKitClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDBD39A0F81181A3A6741742 /* HealthKitClient.swift */; };
 		11A87D49EAA19638992762B8 /* RuleEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF31B610BA65EBECD51F72FA /* RuleEngine.swift */; };
 		21CA724E647859A4236A97AE /* builtin-rules.json in Resources */ = {isa = PBXBuildFile; fileRef = 55300D460FD1B3BED233E09F /* builtin-rules.json */; };
@@ -16,6 +17,7 @@
 		4ADB8EFAF835E914E2357ADD /* ConditionEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB98B484B547E6A4B79974D8 /* ConditionEvaluator.swift */; };
 		4E0B79F71EC4E0DAD33D4208 /* RulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF957C6F55A8163B3CD2A835 /* RulesView.swift */; };
 		4FD485C10B3CDB8591BC2404 /* HealthRawSamples.swift in Sources */ = {isa = PBXBuildFile; fileRef = 537DD71A7AD8A3B5105748A5 /* HealthRawSamples.swift */; };
+		519F5CF56E74B81B92EAE8E6 /* ShortcutsBridgeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AF1F12E6005247E6526F482 /* ShortcutsBridgeTests.swift */; };
 		58F32B21EC5678220EDF5054 /* ActionAssistantApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD9150112E7E3D76FA2CB62B /* ActionAssistantApp.swift */; };
 		5DDD36C287E030CCB3495500 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A3B50C77CB34388E696BB99 /* SettingsView.swift */; };
 		5EDD3406D6BDA5F91BF3212A /* ConfirmView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDBC68DC681CB00CDF22D83D /* ConfirmView.swift */; };
@@ -59,6 +61,7 @@
 		3A3B50C77CB34388E696BB99 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		3C2BE02F2C9AF39603A15E7B /* AppNavigationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigationStore.swift; sourceTree = "<group>"; };
 		3F5A03C75621120311D1DF35 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		4AF1F12E6005247E6526F482 /* ShortcutsBridgeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutsBridgeTests.swift; sourceTree = "<group>"; };
 		4D7FF4ECB38EEF9FB6111E52 /* UserResolution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserResolution.swift; sourceTree = "<group>"; };
 		537DD71A7AD8A3B5105748A5 /* HealthRawSamples.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthRawSamples.swift; sourceTree = "<group>"; };
 		55300D460FD1B3BED233E09F /* builtin-rules.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "builtin-rules.json"; sourceTree = "<group>"; };
@@ -67,6 +70,7 @@
 		7E716A1CE2FAE1411ACD33F9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		8281F1B300900AD220AB3A18 /* ActionAssistant.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ActionAssistant.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		8A221AABE65A93E04C8699CC /* ActionAssistant.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ActionAssistant.entitlements; sourceTree = "<group>"; };
+		91493120001FE7B78B3ABB4E /* ShortcutsBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutsBridge.swift; sourceTree = "<group>"; };
 		9C45DBED0F21084E9F9F4A05 /* ContextBuilderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContextBuilderTests.swift; sourceTree = "<group>"; };
 		9E32C306FD27ADB5F875C6F3 /* ContextBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContextBuilder.swift; sourceTree = "<group>"; };
 		A3DD45E8B2C8334C27C21A2F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -100,6 +104,14 @@
 			path = Health;
 			sourceTree = "<group>";
 		};
+		33468A8313C2EC8D75A63EDE /* Shortcuts */ = {
+			isa = PBXGroup;
+			children = (
+				91493120001FE7B78B3ABB4E /* ShortcutsBridge.swift */,
+			);
+			path = Shortcuts;
+			sourceTree = "<group>";
+		};
 		63B820724ECA463309070976 /* Confirm */ = {
 			isa = PBXGroup;
 			children = (
@@ -125,6 +137,7 @@
 				9C45DBED0F21084E9F9F4A05 /* ContextBuilderTests.swift */,
 				1A0D6D5D8050FDFF420DA914 /* DeepLinkTests.swift */,
 				2887451979484EF3D3293DB2 /* RuleEngineTests.swift */,
+				4AF1F12E6005247E6526F482 /* ShortcutsBridgeTests.swift */,
 			);
 			path = ActionAssistantTests;
 			sourceTree = "<group>";
@@ -184,6 +197,7 @@
 				A0FA3D0B7ACC6A2AB191C422 /* Resources */,
 				FF770A0C403BCFBD022C253D /* Rules */,
 				A5219AB17F0E0F651D78D43A /* Settings */,
+				33468A8313C2EC8D75A63EDE /* Shortcuts */,
 				9104E8889407C143FD96E49C /* Storage */,
 				8A221AABE65A93E04C8699CC /* ActionAssistant.entitlements */,
 				A3DD45E8B2C8334C27C21A2F /* Assets.xcassets */,
@@ -310,6 +324,7 @@
 				F377A17F9B7AB12A60466AA1 /* ContextBuilderTests.swift in Sources */,
 				773CD8D0E5FF148B034C0656 /* DeepLinkTests.swift in Sources */,
 				86580A1BE7AD2A47587678F8 /* RuleEngineTests.swift in Sources */,
+				519F5CF56E74B81B92EAE8E6 /* ShortcutsBridgeTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -339,6 +354,7 @@
 				DF9A680B74D0BF0A8E09AB6E /* RuleModels.swift in Sources */,
 				4E0B79F71EC4E0DAD33D4208 /* RulesView.swift in Sources */,
 				5DDD36C287E030CCB3495500 /* SettingsView.swift in Sources */,
+				00855A303793CD4290B48258 /* ShortcutsBridge.swift in Sources */,
 				3372B23A0CDD1BAC9CFEB218 /* TodayView.swift in Sources */,
 				8FF6C52410EFC6700E32296D /* UserResolution.swift in Sources */,
 			);

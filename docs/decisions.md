@@ -4,7 +4,7 @@
 - Status: 临时默认（规格建议值） | 已裁定 | 废弃
 - Change a row → bump "Updated"; do not delete history (add a dated note under the row).
 
-Updated: 2026-12-09 (Q1/Q7 settled; T5 deep link; T6 ConfirmView uses Q9 whitelist)
+Updated: 2026-12-09 (Q1/Q7 settled; T5–T7 ShortcutsBridge foreground run-shortcut)
 
 ## Open / provisional (from vault §13)
 
@@ -45,5 +45,9 @@ Updated: 2026-12-09 (Q1/Q7 settled; T5 deep link; T6 ConfirmView uses Q9 whiteli
 
 ### 2026-12-09 — ConfirmView resolution (T6 / Q9 provisional)
 - Status: 临时默认（规格建议值）仍适用
-- Value: Confirm buttons write `userResolution` = confirmed / snoozed / dismissed; 「执行建议」only marks confirmed (Shortcuts launch deferred to T7); maps/payment `openURL` actions are filtered out of Confirm UI.
+- Value: Confirm buttons write `userResolution` = confirmed / snoozed / dismissed / shortcutLaunched; 「执行建议」可前台拉起 Shortcuts（T7）；maps/payment `openURL` actions are filtered out of Confirm UI.
+
+### 2026-12-09 — ShortcutsBridge (T7 / Q6 provisional)
+- Status: 临时默认（规格建议值）仍适用
+- Value: Foreground-only `shortcuts://run-shortcut` (+ optional x-callback); Settings `defaultShortcutName`; user must create the shortcut themselves — no private API install; never invoke from notification extension / background.
 

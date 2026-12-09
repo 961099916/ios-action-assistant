@@ -47,7 +47,11 @@ struct ContentView: View {
             }
         )) {
             if let id = navigationStore.pendingHitId {
-                ConfirmView(hitID: id, hitStore: hitStore) { resolution in
+                ConfirmView(
+                    hitID: id,
+                    hitStore: hitStore,
+                    defaultShortcutName: settingsStore.settings.defaultShortcutName
+                ) { resolution in
                     navigationStore.lastOpenedHit = hitStore.hit(id: id)
                     navigationStore.bannerMessage = "命中已更新为：\(resolution.displayName)"
                 }

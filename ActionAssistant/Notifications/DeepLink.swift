@@ -7,6 +7,9 @@ enum DeepLink: Equatable, Sendable {
     static let scheme = "actionassistant"
     static let hitHost = "hit"
 
+    /// Optional x-callback return into the app after a Shortcuts run (T7).
+    static let callbackAfterShortcut = "\(scheme)://shortcut-done"
+
     static func url(forHitId id: UUID) -> URL {
         URL(string: "\(scheme)://\(hitHost)/\(id.uuidString)")!
     }
