@@ -1,6 +1,6 @@
-# AGENTS.md — iOS Action Assistant
+# AGENTS.md — 九夏（iOS Action Assistant）
 
-You are helping build a personal iOS app (SwiftUI). Product/engineering SSOT lives in the owner's Obsidian vault:
+You are helping build the personal iOS app「九夏」(SwiftUI; Bundle ID `com.jiuxialb.AiAssistant`). Product/engineering SSOT lives in the owner's Obsidian vault:
 - wiki/tech/ios-action-assistant-dev-spec.md
 - wiki/tech/ios-action-assistant-task-cards.md
 - wiki/tech/ios-action-assistant-ai-ide-kit.md

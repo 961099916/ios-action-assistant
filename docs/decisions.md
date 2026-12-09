@@ -1,22 +1,22 @@
-# Decisions — iOS Action Assistant
+# Decisions — iOS Action Assistant（九夏）
 
 ## How to use
 - Status: 临时默认（规格建议值） | 已裁定 | 废弃
 - Change a row → bump "Updated"; do not delete history (add a dated note under the row).
 
-Updated: 2026-12-09 (T0 bootstrap)
+Updated: 2026-12-09 (Q1/Q7 settled; T3 ContextBuilder landed)
 
 ## Open / provisional (from vault §13)
 
 | ID | Topic | Status | Current value | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Q1 | App display name / Bundle ID | 临时默认（规格建议值） | 显示名「行动助手」；Bundle ID `com.jiahao.ActionAssistant`；Target/Scheme `ActionAssistant` | XcodeGen/T0 创建值；仍需主人确认显示名与 Bundle ID |
+| Q1 | App display name / Bundle ID | 已裁定 | 显示名「九夏」；Bundle ID `com.jiuxialb.AiAssistant`；Target/Scheme 仍为 `ActionAssistant` | 见下方 Settled |
 | Q2 | Minimum iOS | 临时默认（规格建议值） | iOS 17+ | AlarmKit → P1 |
 | Q3 | Storage | 临时默认（规格建议值） | JSON + Codable（规则少）；命中日志同目录 | |
 | Q4 | Sleep/recovery thresholds | 临时默认（规格建议值） | 见主规格 §7.4 | Settings 可改 |
 | Q5 | Write HealthKit in MVP | 临时默认（规格建议值） | 否（只读） | |
 | Q6 | Ship Shortcuts template | 临时默认（规格建议值） | 安装说明 + 动作列表；不依赖私有 API 装指令 | |
-| Q7 | Distribution | 临时默认（规格建议值） | 开发期真机；长期建议付费开发者账号 | 需主人确认 Personal Team vs 付费账号 / TestFlight |
+| Q7 | Distribution | 已裁定 | 开发期真机调试即可（不定付费账号 / TestFlight 为长期路径） | 见下方 Settled；主人自行设置 Development Team |
 | Q8 | P1 openGym auth/resources | 临时默认（规格建议值） | 只读今日计划+最近训练；鉴权随实例 | P0 不实现 |
 | Q9 | Confirm-page action whitelist | 临时默认（规格建议值） | 标记已确认 + 可选跑 Shortcuts | 无地图/支付 |
 | Q10 | Localization | 临时默认（规格建议值） | P0 仅中文 | |
@@ -26,9 +26,14 @@ Updated: 2026-12-09 (T0 bootstrap)
 
 ## Settled (append below)
 
-<!-- Example
-### YYYY-MM-DD — Q2 Minimum iOS
+### 2026-12-09 — Q1 App display name / Bundle ID
 - Status: 已裁定
-- Value: iOS 17+
-- Why: …
--->
+- Value: 显示名「九夏」；Bundle ID `com.jiuxialb.AiAssistant`
+- Prior provisional: 显示名「行动助手」；Bundle ID `com.jiahao.ActionAssistant`
+- Notes: Xcode target/scheme name remains `ActionAssistant` for less churn. Notification deep-link URL scheme not defined yet (T5); when added, record here — no prior scheme referenced the old bundle id.
+
+### 2026-12-09 — Q7 Distribution
+- Status: 已裁定
+- Value: 开发期真机调试即可；不定付费 Apple Developer / TestFlight 作为长期路径
+- Prior provisional: 开发期真机；长期建议付费开发者账号
+- Notes: Owner sets Development Team in Xcode; Personal Team ≈7-day resign is acceptable for now. No TestFlight/CI distribution scaffolding in P0.

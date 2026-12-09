@@ -283,9 +283,9 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "行动助手";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "行动助手需要读取你的睡眠与静息心率等健康数据，以便根据恢复与睡眠情况本地提醒你。";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "行动助手默认不向健康写入数据；仅在你日后明确开启相关功能时才会写回。";
+				INFOPLIST_KEY_CFBundleDisplayName = "九夏";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "九夏需要读取你的睡眠与静息心率等健康数据，以便根据恢复与睡眠情况本地提醒你。";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "九夏默认不向健康写入数据；仅在你日后明确开启相关功能时才会写回。";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIBackgroundModes = "fetch processing";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -296,7 +296,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.jiahao.ActionAssistant;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jiuxialb.AiAssistant;
 				PRODUCT_NAME = ActionAssistant;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -313,7 +313,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.jiahao.ActionAssistantTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jiuxialb.AiAssistantTests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ActionAssistant.app/ActionAssistant";
@@ -330,9 +330,9 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "行动助手";
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "行动助手需要读取你的睡眠与静息心率等健康数据，以便根据恢复与睡眠情况本地提醒你。";
-				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "行动助手默认不向健康写入数据；仅在你日后明确开启相关功能时才会写回。";
+				INFOPLIST_KEY_CFBundleDisplayName = "九夏";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "九夏需要读取你的睡眠与静息心率等健康数据，以便根据恢复与睡眠情况本地提醒你。";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "九夏默认不向健康写入数据；仅在你日后明确开启相关功能时才会写回。";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIBackgroundModes = "fetch processing";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -343,7 +343,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 0.1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.jiahao.ActionAssistant;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jiuxialb.AiAssistant;
 				PRODUCT_NAME = ActionAssistant;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -483,7 +483,7 @@
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.jiahao.ActionAssistantTests;
+				PRODUCT_BUNDLE_IDENTIFIER = com.jiuxialb.AiAssistantTests;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ActionAssistant.app/ActionAssistant";
