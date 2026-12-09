@@ -3,6 +3,10 @@
 # (CODE_SIGNING_ALLOWED=NO). SideStore re-signs on the device with your free
 # Apple ID. No paid Apple Developer Program membership and no repo signing
 # secrets are required. See docs/sidestore.md.
+#
+# Successful builds on main / workflow_dispatch also refresh the public
+# `sidestore-ipa-latest` GitHub Release so the IPA has a login-free
+# browser_download_url (no signing cert secrets).
 name: iOS SideStore IPA
 
 on:
@@ -13,7 +17,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: ios-sidestore-ipa-${{ github.ref }}
@@ -50,6 +54,7 @@ jobs:
             echo "### Unsigned SideStore IPA (九夏)"
             echo
             echo "- Artifact: \`jiuxia-sidestore-ipa\` → \`Jiuxia-unsigned.ipa\`"
+            echo "- Release tag: \`sidestore-ipa-latest\` (login-free download; main / workflow_dispatch only)"
             echo "- Bundle ID: \`com.jiuxialb.AiAssistant\`"
             echo "- Display name: 九夏"
             echo "- Signing: none on CI (\`CODE_SIGNING_ALLOWED=NO\`); SideStore re-signs with your free Apple ID"
@@ -63,3 +68,37 @@ jobs:
           path: dist/ios/Jiuxia-unsigned.ipa
           if-no-files-found: error
           retention-days: 14
+
+      # Do not publish from pull_request (keeps Release as mainline-only).
+      - name: Publish sidestore-ipa-latest Release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          IPA=dist/ios/Jiuxia-unsigned.ipa
+          TAG=sidestore-ipa-latest
+          NOTES_FILE=$(mktemp)
+          {
+            echo "Unsigned iOS IPA for SideStore / AltStore re-signing (九夏)."
+            echo
+            echo "- File: \`Jiuxia-unsigned.ipa\`"
+            echo "- Bundle ID: \`com.jiuxialb.AiAssistant\`"
+            echo "- Signing: none on CI (\`CODE_SIGNING_ALLOWED=NO\`); SideStore re-signs with your free Apple ID"
+            echo "- Import: SideStore → My Apps → + (see \`docs/sidestore.md\`)"
+            echo "- Stable URL: https://github.com/${{ github.repository }}/releases/download/${TAG}/Jiuxia-unsigned.ipa"
+            echo
+            echo "This release tag is updated in place when a new SideStore IPA build is published."
+          } > "$NOTES_FILE"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$IPA" --clobber
+            gh release edit "$TAG" --notes-file "$NOTES_FILE"
+          else
+            gh release create "$TAG" "$IPA" --title "SideStore unsigned IPA (latest)" --notes-file "$NOTES_FILE"
+          fi
+          {
+            echo
+            echo "- Release page: https://github.com/${{ github.repository }}/releases/tag/${TAG}"
+            echo "- browser_download_url: https://github.com/${{ github.repository }}/releases/download/${TAG}/Jiuxia-unsigned.ipa"
+            gh release view "$TAG" --json assets --jq '.assets[] | select(.name=="Jiuxia-unsigned.ipa") | "- asset api url: \(.url)"'
+          } >> "$GITHUB_STEP_SUMMARY"
