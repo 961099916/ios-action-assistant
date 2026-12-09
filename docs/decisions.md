@@ -4,7 +4,7 @@
 - Status: 临时默认（规格建议值） | 已裁定 | 废弃
 - Change a row → bump "Updated"; do not delete history (add a dated note under the row).
 
-Updated: 2026-12-09 (Q1/Q7 settled; T3 ContextBuilder landed)
+Updated: 2026-12-09 (Q1/Q7 settled; T5 deep link scheme recorded)
 
 ## Open / provisional (from vault §13)
 
@@ -30,10 +30,16 @@ Updated: 2026-12-09 (Q1/Q7 settled; T3 ContextBuilder landed)
 - Status: 已裁定
 - Value: 显示名「九夏」；Bundle ID `com.jiuxialb.AiAssistant`
 - Prior provisional: 显示名「行动助手」；Bundle ID `com.jiahao.ActionAssistant`
-- Notes: Xcode target/scheme name remains `ActionAssistant` for less churn. Notification deep-link URL scheme not defined yet (T5); when added, record here — no prior scheme referenced the old bundle id.
+- Notes: Xcode target/scheme name remains `ActionAssistant` for less churn.
 
 ### 2026-12-09 — Q7 Distribution
 - Status: 已裁定
 - Value: 开发期真机调试即可；不定付费 Apple Developer / TestFlight 作为长期路径
 - Prior provisional: 开发期真机；长期建议付费开发者账号
 - Notes: Owner sets Development Team in Xcode; Personal Team ≈7-day resign is acceptable for now. No TestFlight/CI distribution scaffolding in P0.
+
+### 2026-12-09 — Notification deep link scheme (T5)
+- Status: 已裁定（工程约定）
+- Value: `actionassistant://hit/{ruleHitId}`
+- Notes: Display name is 九夏; URL scheme kept as `actionassistant` for stability (not tied to Bundle ID). Notification category actions are stubs and must not run Shortcuts. ConfirmView flow is T6.
+

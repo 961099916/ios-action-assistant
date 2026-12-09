@@ -1,15 +1,21 @@
 import SwiftUI
+import UserNotifications
 
 struct SettingsView: View {
     @Bindable var store: AppSettingsStore
     @Bindable var healthSession: HealthSession
+    var hitStore: RuleHitStore
+    @Bindable var navigationStore: AppNavigationStore
+
+    @State private var notificationStatusText = "未知"
+    @State private var notificationMessage: String?
 
     var body: some View {
         Form {
             Section {
                 Toggle("启用规则与提醒", isOn: binding(\.isGloballyEnabled))
             } footer: {
-                Text("关闭后将暂停规则评估与提醒（后续任务接入）。")
+                Text("关闭后将暂停规则评估与提醒。")
             }
 
             Section {
@@ -29,7 +35,40 @@ struct SettingsView: View {
             } header: {
                 Text("HealthKit")
             } footer: {
-                Text("只读；不写回健康数据（Q5 临时默认）。真机可验证同意/拒绝；拒绝后读取仍可能表现为无数据（系统隐私设计）。")
+                Text("只读；不写回健康数据（Q5 临时默认）。")
+            }
+
+            Section {
+                LabeledContent("通知权限") {
+                    Text(notificationStatusText)
+                        .foregroundStyle(.secondary)
+                }
+                Button("请求通知权限") {
+                    Task {
+                        do {
+                            let granted = try await NotificationService.shared.requestAuthorization()
+                            await refreshNotificationStatus()
+                            notificationMessage = granted ? "已授权通知。" : "用户未授权通知。"
+                        } catch {
+                            notificationMessage = error.localizedDescription
+                        }
+                    }
+                }
+                Button("打开系统设置") {
+                    NotificationService.shared.openSystemSettings()
+                }
+                Button("发送测试通知（约 1 秒后）") {
+                    Task { await fireTestNotification() }
+                }
+                if let notificationMessage {
+                    Text(notificationMessage)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            } header: {
+                Text("通知")
+            } footer: {
+                Text("Q11 临时默认：alert+sound，无 badge/critical。点通知走深链；通知动作内不跑 Shortcuts。确认页完整流程见 T6。")
             }
 
             Section {
@@ -98,7 +137,7 @@ struct SettingsView: View {
             } header: {
                 Text("规则阈值")
             } footer: {
-                Text("Q4 临时默认（规格建议值），可配置；通知调度仍属 T5。")
+                Text("Q4 临时默认（规格建议值），可配置。")
             }
 
             if let message = store.lastErrorMessage {
@@ -110,6 +149,51 @@ struct SettingsView: View {
             }
         }
         .navigationTitle("设置")
+        .task {
+            await refreshNotificationStatus()
+        }
+    }
+
+    private func refreshNotificationStatus() async {
+        await NotificationService.shared.refreshAuthorizationStatus()
+        switch NotificationService.shared.authorizationStatus {
+        case .authorized: notificationStatusText = "已授权"
+        case .provisional: notificationStatusText = "临时授权"
+        case .denied: notificationStatusText = "已拒绝"
+        case .notDetermined: notificationStatusText = "未请求"
+        case .ephemeral: notificationStatusText = "临时"
+        @unknown default: notificationStatusText = "未知"
+        }
+    }
+
+    private func fireTestNotification() async {
+        await refreshNotificationStatus()
+        do {
+            if NotificationService.shared.authorizationStatus == .notDetermined {
+                _ = try await NotificationService.shared.requestAuthorization()
+                await refreshNotificationStatus()
+            }
+
+            let hit = RuleHit(
+                ruleId: "debug.test_notification",
+                title: "九夏测试通知",
+                reasonSummary: "这是一条测试通知。点击应打开 App 并解析 ruleHitId。深链：\(DeepLink.scheme)://hit/{id}",
+                contextSnapshot: .empty,
+                suggestedActions: [
+                    ActionSpec(kind: "confirmInApp", confirmTitle: "测试确认", confirmDetail: "T6 将完善确认页"),
+                ]
+            )
+            hitStore.upsert(hit)
+            try await NotificationService.shared.scheduleRuleHitNotification(
+                hit: hit,
+                executionPath: store.settings.semiAutoPath,
+                delaySeconds: 1
+            )
+            notificationMessage = "已调度测试通知。hit id=\(hit.id.uuidString)"
+            navigationStore.bannerMessage = "已保存测试命中，等待通知点击或手动打开 \(DeepLink.url(forHitId: hit.id).absoluteString)"
+        } catch {
+            notificationMessage = error.localizedDescription
+        }
     }
 
     private func binding<V>(_ keyPath: WritableKeyPath<AppSettings, V>) -> Binding<V> {
@@ -165,6 +249,11 @@ struct SettingsView: View {
 
 #Preview {
     NavigationStack {
-        SettingsView(store: AppSettingsStore(), healthSession: HealthSession())
+        SettingsView(
+            store: AppSettingsStore(),
+            healthSession: HealthSession(),
+            hitStore: RuleHitStore(),
+            navigationStore: AppNavigationStore()
+        )
     }
 }

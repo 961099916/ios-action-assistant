@@ -38,6 +38,13 @@ targets:
       INFOPLIST_KEY_NSHealthShareUsageDescription: 九夏需要读取你的睡眠与静息心率等健康数据，以便根据恢复与睡眠情况本地提醒你。
       INFOPLIST_KEY_NSHealthUpdateUsageDescription: 九夏默认不向健康写入数据；仅在你日后明确开启相关功能时才会写回。
       INFOPLIST_KEY_UIBackgroundModes: "fetch processing"
+    info:
+      properties:
+        CFBundleURLTypes:
+          - CFBundleTypeRole: Editor
+            CFBundleURLName: com.jiuxialb.AiAssistant.deeplink
+            CFBundleURLSchemes:
+              - actionassistant
     entitlements:
       path: ActionAssistant/ActionAssistant.entitlements
       properties:
